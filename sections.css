@@ -1,80 +1,74 @@
-/* Extra sections: bento facts, case study, process,
-   grouped stack and the contact form */
+/* Sections below the hero: huge red headings, glassy dark cards */
+.section{padding:120px 0 30px;position:relative;overflow:hidden}
+.label{color:var(--muted);text-transform:uppercase;letter-spacing:.3em;font-size:.78rem;border-top:1px solid var(--line);padding-top:22px;margin:0 0 26px}
+.huge{font-family:var(--display);text-transform:uppercase;font-size:clamp(52px,8.4vw,128px);line-height:.95;margin:0 0 40px;letter-spacing:.005em}
+.huge span{color:var(--red);text-shadow:0 0 44px rgba(241,22,7,.35)}
+.big-para{font-size:clamp(1.25rem,2.3vw,1.8rem);line-height:1.5;font-weight:600;max-width:26em;margin:0 0 54px}
+.big-para em{color:var(--red2);font-style:normal}
+.section-note{max-width:62ch;margin:-14px 0 36px}
+.card{background:linear-gradient(160deg,#151517,#0e0e10);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card h3{margin:0 0 10px;font-size:1.3rem}
+.card h4{margin:0 0 6px}
+.step{color:var(--red2);font-size:1.4rem;font-weight:700;margin:0 0 14px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem;color:#ddd6d1;background:rgba(255,255,255,.03)}
+.chips .chip-red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 
-/* Soft light that follows the mouse, desktop only (see interactions.js) */
-#spotlight{position:fixed;width:520px;height:520px;border-radius:50%;
-  pointer-events:none;z-index:1;opacity:0;transition:opacity .4s ease;
-  background:radial-gradient(circle,rgba(255,122,26,.12),transparent 65%);
-  transform:translate(-50%,-50%)}
-main,footer{position:relative;z-index:2}
-.nav-links a.active{color:var(--ink)}
-.nav-links a.active::after{content:"";display:block;height:2px;margin-top:3px;
-  border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px}
+.featured{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:34px;margin-bottom:16px;
+  background:radial-gradient(70% 90% at 0% 0%,rgba(241,22,7,.16),transparent 60%),linear-gradient(160deg,#171517,#0e0e10)}
+.featured-visual img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.project-title{font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,3.6vw,52px);line-height:1.02}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 22px}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.project{display:flex;flex-direction:column}
+.project .code-link{margin-top:auto;color:var(--red2);text-decoration:none;font-size:.9rem;font-weight:700}
 
-/* Bento grid under About */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}
-.bento-wide{grid-column:span 2}
-.bento-code{grid-column:span 3;background:#0a1020}
-.stat{display:flex;flex-direction:column;justify-content:center;gap:6px}
-.stat strong{font-family:Sora,sans-serif;font-size:2.6rem;line-height:1;
-  background:linear-gradient(92deg,var(--blue),var(--cyan));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.stat>span{color:var(--muted);font-size:.92rem}
-.code-line{margin:0;font-size:.88rem;color:#c9d6ff;line-height:1.9;overflow-wrap:anywhere}
-.code-line.indent{padding-left:22px}
-.c-key{color:#c4b5fd}.c-str{color:#6ee7b7}
+.exp-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+.pinned{position:sticky;top:120px}
+.pinned strong{padding-left:.06em;font-family:var(--display);font-size:clamp(150px,18vw,270px);line-height:.85;color:var(--red);display:block;text-shadow:0 0 60px rgba(241,22,7,.4)}
+.pinned p{font-weight:700;font-size:1.15rem;max-width:22ch}
+.timeline{display:grid;gap:16px}
+.when{color:var(--red2);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.where{font-weight:600;margin:0 0 8px}
 
-/* Vortex case study inside the featured card */
-.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin:10px 0 14px}
-.case-grid h4{margin:14px 0 5px}
-.case-grid p{font-size:.95rem;margin-bottom:6px}
-.featured{align-items:start}
-.featured-visual{position:sticky;top:110px}
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.statement{background:linear-gradient(150deg,var(--red2),#a80d02);border:none;display:flex;align-items:center}
+.statement h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1.12;margin:0;color:#fff}
 
-/* Process cards */
-.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.step-no{color:var(--cyan);font-size:1.6rem;font-weight:700;margin-bottom:14px}
-.process-card{transition:transform .25s ease,border-color .25s ease}
-.process-card:hover{transform:translateY(-5px);border-color:rgba(255,154,77,.55)}
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.contact-links{display:grid;gap:10px;margin:24px 0}
+.contact-links a{text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:13px 18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.025)}
+.contact-links small{color:var(--red2);text-transform:uppercase;letter-spacing:.2em}
+.contact-form{display:grid;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:7px;font-size:.9rem;font-weight:600}
+input,textarea{background:#101012;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 15px;font:inherit;width:100%}
+input:focus,textarea:focus{border-color:var(--red);outline:none}
+.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sphere-wrap{display:grid;place-items:center}
+#sphere{width:min(460px,86vw);height:auto;filter:drop-shadow(0 0 42px rgba(241,22,7,.35))}
+.watermark{font-family:var(--display);font-size:clamp(40px,8.2vw,132px);line-height:1;text-align:center;white-space:nowrap;margin:70px 0 0;
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding:28px 0 40px;margin-top:40px}
+footer a{color:var(--red2);text-decoration:none;font-weight:700}
 
-/* Grouped tech stack */
-.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:22px}
-.stack-card .chips{margin-bottom:0}
-.stack-card{transition:transform .25s ease,border-color .25s ease}
-.stack-card:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.55)}
+/* scroll reveal, sections assemble in */
+.js .reveal{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
 
-/* Contact form. It prepares an email, there is no server */
-.contact-form{margin-top:30px;display:grid;gap:16px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.contact-form label{display:grid;gap:7px;font-size:.9rem;font-weight:600;color:#c9d6ff}
-.contact-form input,.contact-form textarea{font:inherit;color:var(--ink);
-  background:rgba(7,11,22,.6);border:1px solid var(--line);border-radius:14px;
-  padding:13px 15px;width:100%;resize:vertical}
-.contact-form input:focus,.contact-form textarea:focus{outline:2px solid rgba(255,154,77,.85);
-  outline-offset:1px;border-color:transparent}
-.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.form-actions .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
-.form-actions .btn-ghost{border:1px solid var(--line)}
-.form-note{font-size:.86rem}
-
-/* Floating back to top, appears after scrolling */
-.to-top{position:fixed;right:20px;bottom:20px;z-index:55;text-decoration:none;
-  color:#1c0d00;font-weight:700;font-size:.85rem;padding:11px 17px;border-radius:999px;
-  background:var(--blue);
-  box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;
-  transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
-.to-top.show{opacity:1;pointer-events:auto;transform:none}
-
-@media (max-width:900px){
-  .bento{grid-template-columns:1fr 1fr}
-  .bento-wide,.bento-code{grid-column:span 2}
-  .stack-grid{grid-template-columns:1fr 1fr}
-  .process-grid{grid-template-columns:1fr}
-  .featured-visual{position:static}
+@media (max-width:1020px){
+  .about-grid{grid-template-columns:1fr 1fr}
+  .stack-grid,.project-grid{grid-template-columns:1fr 1fr}
+  .featured{grid-template-columns:1fr}
 }
-@media (max-width:640px){
-  .bento{grid-template-columns:1fr}
-  .bento-wide,.bento-code{grid-column:auto}
-  .case-grid,.stack-grid,.form-row{grid-template-columns:1fr}
-  #spotlight{display:none}
+@media (max-width:760px){
+  .section{padding:78px 0 16px}
+  .about-grid,.stack-grid,.project-grid,.exp-grid,.contact-grid,.case-grid,.form-row{grid-template-columns:1fr}
+  .pinned{position:static}
+  .pinned strong{padding-left:.06em;font-size:150px}
+  .watermark{font-size:9.2vw}
+  .sphere-wrap{order:-1}
+  #sphere{width:min(300px,80vw)}
 }
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
