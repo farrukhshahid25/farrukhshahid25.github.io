@@ -758,3 +758,14 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
 .project-grid>.project:nth-child(3){grid-column:span 2}
 .project-grid>.project:last-child:nth-child(odd){grid-column:2/span 2}
 @media (max-width:760px){.project-grid>.project:nth-child(3),.project-grid>.project:last-child:nth-child(odd){grid-column:auto}}
+
+/* ---------- v22: project photos fill for real, no blurred fill ----------
+   Every screenshot was taken at the stage ratio itself (7 by 4):
+   the Java apps run in wide windows of that shape, Vortex captured
+   at 1400 by 800 with the four products full. So the real photo
+   touches every edge. No blurred copy, no side bars, nothing cut. */
+.project-grid .app-shot::before{content:none}
+.project-grid .app-shot{background:#0d1117}
+.project-grid .app-shot img{width:100%;height:auto;aspect-ratio:7/4;
+  object-fit:cover;object-position:center;padding:0;filter:none}
+@media (max-width:760px){.project-grid .app-shot img{height:auto}}
