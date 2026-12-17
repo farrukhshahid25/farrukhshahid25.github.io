@@ -164,9 +164,18 @@
   // the mindset band gets company: same registered arrows, so these
   // also fly to the gola at the end and come back here afterwards
   var mindset = document.querySelector(".mindset-band");
-  place(mindset, "Learn", { right: "8%", top: "72px" }, 18);
-  place(mindset, "Grow", { right: "3.5%", top: "46%" }, 16);
-  place(mindset, "Ship", { left: "47%", top: "62px" }, 18);
+  // close around the words themselves, not out in far corners:
+  // Ship and Learn just above the line, Grow beside the sentence
+  if (innerWidth <= 760) {
+    // phone: beside Not perfect and under the sentence, never on words
+    place(mindset, "Ship", { left: "47%", top: "62px" }, 10);
+    place(mindset, "Learn", { right: "6%", top: "56px" }, 10);
+    place(mindset, "Grow", { left: "34%", top: "87%" }, 10);
+  } else {
+    place(mindset, "Ship", { left: "27%", top: "64px" }, 14);
+    place(mindset, "Learn", { right: "13%", top: "58px" }, 14);
+    place(mindset, "Grow", { left: "60%", top: "76%" }, 14);
+  }
 
   if (!reduced) {
     if ("IntersectionObserver" in window) {

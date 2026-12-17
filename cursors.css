@@ -814,3 +814,28 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
   .mindset-line{margin:30px 0 0;max-width:48ch}
 }
 @media (max-width:760px){.mindset-big{font-size:13.6vw}.mindset-line{margin-top:26px}}
+
+/* ---------- v24: mindset compact, no empty right column ----------
+   The right column left a huge empty black area above the sentence.
+   Now the line itself is one straight full width row, like the other
+   one line headings: Still learning in white, Still building in red,
+   filling the whole wrap. The sentence sits directly under it on the
+   left, and the section is only as tall as the words need. */
+.mindset{padding:44px 0 0}
+.mindset-inner{display:block;padding:36px 0 42px}
+.mindset-label{margin:0 0 16px}
+.mindset-small{margin:0 0 6px;font-size:clamp(26px,2.8vw,38px)}
+.mindset-big{font-size:min(7.5vw,102px);white-space:nowrap;line-height:1}
+.mindset-line{margin:24px 0 0;max-width:56ch}
+@media (max-width:760px){
+  .mindset{padding:34px 0 0}
+  .mindset-inner{padding:30px 0 40px}
+  .mindset-label{margin-bottom:14px}
+  .mindset-big{font-size:14.2vw;white-space:normal;line-height:1.02}
+  .mindset-big span{display:block}
+  .mindset-line{margin-top:20px}
+}
+/* the contact section follows the mindset directly, so it does not
+   need a full section gap above it either */
+#contact{padding-top:46px}
+@media (max-width:760px){#contact{padding-top:38px}}
