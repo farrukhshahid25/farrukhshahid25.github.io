@@ -5,9 +5,9 @@ html,body{overflow-x:clip}
 /* ---------- hero: the man is bigger than the word ---------- */
 .hero{height:max(100svh,780px);min-height:780px;padding:0}
 .hero-inner{position:static}
-.hero-word{position:absolute;z-index:2;top:15vh;left:50%;transform:translateX(-50%);
+.hero-word{position:absolute;z-index:2;top:17.5vh;left:50%;transform:translateX(-50%);
   font-size:24vw;line-height:.92;letter-spacing:.002em}
-.hero-photo{z-index:3;left:50%;bottom:-7vh;height:97vh;width:auto;
+.hero-photo{z-index:3;left:50%;top:max(70px,8.2vh);bottom:auto;height:99vh;width:auto;
   transform:translateX(-52%);
   filter:drop-shadow(0 18px 40px rgba(0,0,0,.65)) drop-shadow(-6px 0 18px rgba(241,22,7,.25));
   -webkit-mask-image:linear-gradient(to bottom,#000 74%,rgba(0,0,0,.55) 88%,transparent 99%);
@@ -16,9 +16,9 @@ html,body{overflow-x:clip}
 @keyframes photoInBig{from{opacity:0;transform:translateX(-52%) translateY(40px) scale(.98)}
   to{opacity:1;transform:translateX(-52%)}}
 .hero-grid{display:block;margin:0;position:static}
-.hero-copy{position:absolute;z-index:5;left:3.6vw;top:38vh;width:min(340px,30vw)}
+.hero-copy{position:absolute;z-index:5;left:3.6vw;top:44.5vh;width:min(340px,30vw)}
 .hero-copy h1{font-size:clamp(42px,4.4vw,64px);text-shadow:0 4px 24px rgba(0,0,0,.8)}
-.hero-card{position:absolute;z-index:5;right:3.6vw;top:42vh;width:min(312px,28vw);
+.hero-card{position:absolute;z-index:5;right:3.6vw;top:44vh;width:min(312px,28vw);
   background:linear-gradient(160deg,rgba(26,20,18,.88),rgba(14,12,12,.86));
   border:1px solid rgba(255,255,255,.22);border-radius:16px;
   box-shadow:0 30px 60px rgba(0,0,0,.55)}
@@ -74,9 +74,9 @@ h2.huge{position:relative}
 @media (max-width:1020px){
   .hero{height:auto;min-height:0;padding:80px 0 44px;display:flex;flex-direction:column}
   .hero-inner{display:contents}
-  .hero-word{position:absolute;top:128px;z-index:2}
+  .hero-word{position:absolute;top:152px;z-index:2}
   .hero-photo{position:relative;left:50%;top:auto;bottom:auto;height:680px;width:auto;
-    align-self:flex-start;transform:translateX(-52%);z-index:3;order:2}
+    align-self:flex-start;transform:translateX(-52%);z-index:3;order:2;margin-top:-8px}
   .hero-grid{order:3;width:92vw;margin:-70px auto 0;position:relative;z-index:5;
     display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
   .hero-copy{position:static;width:auto}
@@ -85,9 +85,9 @@ h2.huge{position:relative}
 }
 @media (max-width:760px){
   .hero{height:auto;min-height:0;padding:76px 0 40px;display:flex;flex-direction:column}
-  .hero-word{position:absolute;top:118px;font-size:23vw;z-index:2}
+  .hero-word{position:absolute;top:140px;font-size:23vw;z-index:2}
   .hero-photo{position:relative;left:50%;top:auto;bottom:auto;height:600px;
-    margin:2px 0 0;width:auto;align-self:flex-start;transform:translateX(-52%);z-index:3;order:2}
+    margin:-4px 0 0;width:auto;align-self:flex-start;transform:translateX(-52%);z-index:3;order:2}
   .js .hero-photo{animation:photoInBig 1s cubic-bezier(.16,1,.3,1) .4s backwards}
   .hero-grid{order:3;width:92vw;margin:-64px auto 0;position:relative;z-index:5;display:block}
   .hero-copy{position:static;width:auto}
@@ -100,3 +100,58 @@ h2.huge{position:relative}
   .js .reveal,.js .huge.reveal{opacity:1;transform:none}
   .swarm-cursor{opacity:1}
 }
+
+/* ---------- arrows MAKE the boxes ----------
+   A box does not exist until its coloured cursor drags it out,
+   Figma style: cursor at the top-left, rectangle growing with the
+   cursor to the bottom-right, dimension tag, then content fills in. */
+.build-target{position:relative}
+.build-target > *:not(.build-box):not(.fcursor){transition:opacity .5s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+.build-pending{background:transparent!important;border-color:transparent!important;
+  box-shadow:none!important;color:transparent!important;text-shadow:none!important}
+.build-pending::after{opacity:0!important}
+.build-pending > *:not(.build-box):not(.fcursor){opacity:0;transform:translateY(14px)}
+.build-pending .fcursor:not(.builder-cursor):not(.swarm-cursor){opacity:0}
+.build-box{position:absolute;left:0;top:0;width:0;height:0;z-index:25;pointer-events:none;
+  border:2px solid var(--bc);border-radius:16px;opacity:0;
+  background:color-mix(in srgb,var(--bc) 9%,transparent);
+  box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 26px color-mix(in srgb,var(--bc) 38%,transparent),
+             inset 0 0 34px color-mix(in srgb,var(--bc) 10%,transparent)}
+.build-box.on{opacity:1}
+.build-box .bb-h{position:absolute;width:9px;height:9px;background:#fff;
+  border:2px solid var(--bc);border-radius:2px}
+.build-box .bb-tl{left:-6px;top:-6px}.build-box .bb-tr{right:-6px;top:-6px}
+.build-box .bb-bl{left:-6px;bottom:-6px}.build-box .bb-br{right:-6px;bottom:-6px}
+.build-box .bb-dim{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);
+  background:var(--bc);color:#fff;font:700 10.5px/1 "JetBrains Mono",monospace;
+  padding:4px 8px;border-radius:5px;white-space:nowrap;letter-spacing:.02em}
+.build-box.done{transition:opacity .55s ease;opacity:0}
+.builder-cursor{z-index:40;left:0;top:0;opacity:0}
+.builder-cursor.on{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .build-pending{background:initial;color:inherit!important}
+  .build-pending > *{opacity:1;transform:none}
+  .build-box{display:none}
+}
+
+/* Open to work badge: in the black above the word, never on the red letters */
+.hero-status{position:absolute;z-index:8;left:3.6vw;top:86px;margin:0;
+  background:#101613;border:1px solid rgba(255,255,255,.42);color:#fff;
+  font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.hero-status .dot{background:#0acf83;box-shadow:0 0 10px #0acf83}
+@media (max-width:1020px){.hero-status{top:82px;left:4vw}}
+@media (max-width:760px){.hero-status{top:78px;left:4vw;font-size:.8rem}}
+
+/* HI, I AM: white on a solid black pill, never red on red */
+.hero-copy h1 small{display:block;width:max-content;background:#070707;color:#fff;
+  border:1px solid rgba(255,255,255,.42);border-radius:999px;
+  padding:7px 14px 7px 17px;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.hero-copy h1{text-shadow:0 4px 26px rgba(0,0,0,.9),0 2px 8px rgba(0,0,0,.9)}
+
+@media (max-width:760px){
+  .hero-status{position:relative;top:auto;left:auto;order:1;align-self:flex-start;
+    margin:0 0 8px 4vw}
+  .hero-word{top:188px}
+}
+/* built elements manage their own visibility, not the old reveal */
+.js .build-target{opacity:1;transform:none;transition:none}
