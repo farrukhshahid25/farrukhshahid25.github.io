@@ -60,9 +60,14 @@
   var restCorners = ["tr", "tl", "br", "top"];
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-  /* How fast is he scrolling? Slow scroll gets the full arrow-drawing
-     show. Fast scroll must never wait on it: boxes far ahead trigger
-     early and simply appear, so no section is ever blank. */
+  /* The drawing show must actually be SEEN. An earlier version tried
+     to be clever about fast scrolling and hid its own effect: boxes
+     triggered below the screen, and anything already past 58% of the
+     screen or scrolled at over 1500px/s simply appeared. One wheel
+     notch or a normal trackpad swipe does both, so Farrukh saw no
+     arrows making boxes at all. Now speed only shortens the drag a
+     little. The ONLY instant boxes are ones already scrolled past
+     above the screen, or an anchor jump from the nav. */
   /* Measured over a 300ms window, not frame to frame: one mouse
      wheel notch is 100px in a single frame, which would look like a
      huge flick if measured instantly. Slow wheel scrolling must
@@ -76,6 +81,12 @@
     if (dt > 70) { velocity = Math.abs(window.scrollY - trail[0][1]) / dt * 1000; velT = now; }
   }, { passive: true });
   function scrollSpeed() { return performance.now() - velT > 260 ? 0 : velocity; }
+  var anchorUntil = 0;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) anchorUntil = performance.now() + 1600; // nav jump: no show en route
+  }, true);
+  if (location.hash) anchorUntil = performance.now() + 1600;
 
   function finish(el, instant) {
     el._finished = true; el._built = true;
@@ -122,26 +133,29 @@
     if (!box || el._built) return;
     el._built = true;
     var rect = el.getBoundingClientRect(), vh = window.innerHeight, speed = scrollSpeed();
-    // already past, already well into the screen, or he is flicking
-    // down fast: do not make him watch a box being drawn, show it now
-    if (isNaN(freeze) && (rect.bottom < 0 || rect.top < vh * .58 || speed > 1500)) {
+    // instant ONLY if it is already above the screen (nobody can see
+    // it draw) or this is a nav anchor jump. A box in view always
+    // gets its arrow, however fast he arrived at it.
+    if (isNaN(freeze) && (rect.bottom < 0 || performance.now() < anchorUntil)) {
       finish(el, true); return;
     }
     el.classList.add("building");
     var W = el.offsetWidth, H = el.offsetHeight, fill = el._fill;
-    // normal slow scroll: 160ms fly-in + 620ms drag (was 300 + 950).
-    // Brisk scroll gets a shorter version of the same show.
-    var ARRIVE = speed > 750 ? 70 : 160, DRAG = speed > 750 ? 360 : 620;
+    // normal scroll (wheel, trackpad, touch): 130ms fly-in + 720ms
+    // drag, clearly visible. A genuinely hard flick still draws, in
+    // 450ms, so whatever he lands on is made in front of him.
+    var fast = speed > 1600;
+    var ARRIVE = fast ? 60 : 130, DRAG = fast ? 450 : 720;
     var start = null, lastDim = "";
-    if (speed > 750) delay = 0;
+    if (fast) delay = Math.min(delay || 0, 60);
     function frame(now) {
       if (el._finished) return;
       if (start === null) start = now + (delay || 0);
       var t = now - start;
       if (t < 0) { requestAnimationFrame(frame); return; }
-      // user raced past it, or sped up mid-build: complete cleanly
-      // right away, no half box and no waiting for the arrow
-      if (isNaN(freeze) && (el.getBoundingClientRect().bottom < -80 || scrollSpeed() > 1700)) {
+      // only give up on the show if the box has left the top of the
+      // screen entirely; speeding up mid-build never cancels it
+      if (isNaN(freeze) && el.getBoundingClientRect().bottom < -80) {
         finish(el, true); return;
       }
       cur.classList.add("on");
@@ -216,29 +230,27 @@
           }).forEach(function (e) {
             if (e.isIntersecting) {
               io.unobserve(e.target);
-              buildOne(e.target, Math.min(seen++, 4) * 55);
+              buildOne(e.target, Math.min(seen++, 3) * 80);
             } else if (e.boundingClientRect.bottom < 0) {
               io.unobserve(e.target); buildOne(e.target, 0); // jumped past it
             }
           });
-      }, { threshold: 0.01, rootMargin: "0px 0px 22% 0px" });
+      }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
       targets.forEach(function (el) { io.observe(el); });
-      /* Safety net, and the fast-scroll fix: look further ahead the
-         faster he scrolls. Slow = a little below the screen, so the
-         arrow is already drawing as the box arrives. A hard flick =
-         up to a screen and a half ahead, shown at once, so whatever
-         he lands on is already there. */
+      /* Safety net only, and it looks at the screen itself, never
+         below it: boxes start when their top reaches the lower part
+         of the viewport, so the arrow draws where he can see it.
+         This catches anything the observer missed on a big wheel
+         notch or a flick, including boxes he lands in the middle of. */
       var sweeping = false;
       function sweep() {
-        var vh = window.innerHeight, speed = scrollSpeed();
-        var ahead = Math.min(vh * 1.5, vh * .22 + speed * .45);
-        var seen = 0;
+        var vh = window.innerHeight, seen = 0;
         targets.forEach(function (el) {
           if (el._built) return;
           var r = el.getBoundingClientRect();
-          if (r.top < vh + ahead) {
+          if (r.top < vh * .92) {
             io.unobserve(el);
-            buildOne(el, speed > 750 ? 0 : Math.min(seen++, 4) * 55);
+            buildOne(el, r.bottom < 0 ? 0 : Math.min(seen++, 3) * 80);
           }
         });
       }
