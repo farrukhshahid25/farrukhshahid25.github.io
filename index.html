@@ -4,350 +4,228 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#100811" />
+<meta name="theme-color" content="#070707" />
 <link rel="canonical" href="https://farrukhshahid25.github.io/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <title>Farrukh Shahid, Software Developer</title>
 <meta name="description" content="Portfolio of Farrukh Shahid, a software developer and BS Software Engineering student at UCP, Lahore. Projects in Java, Node.js and React, experience and skills." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Farrukh Shahid, Software Developer" />
-<meta property="og:description" content="Portfolio of Farrukh Shahid, a software developer and BS Software Engineering student at UCP, Lahore. Projects in Java, Node.js and React, experience and skills." />
+<meta property="og:description" content="Portfolio of Farrukh Shahid, a software developer and BS Software Engineering student at UCP, Lahore." />
 <meta property="og:url" content="https://farrukhshahid25.github.io/" />
 <meta property="og:image" content="https://farrukhshahid25.github.io/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Farrukh Shahid, Software Developer" />
-<meta name="twitter:description" content="Portfolio of Farrukh Shahid, a software developer and BS Software Engineering student at UCP, Lahore. Projects in Java, Node.js and React, experience and skills." />
-<meta name="twitter:image" content="https://farrukhshahid25.github.io/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
-<link rel="stylesheet" href="animations.css" />
 <link rel="stylesheet" href="sections.css" />
-<link rel="stylesheet" href="premium.css" />
-<link rel="stylesheet" href="portrait.css" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
-<div id="progress" aria-hidden="true"></div>
-<div id="spotlight" aria-hidden="true"></div>
-
-<!-- Me, on a fixed layer behind the page. I travel while you scroll
-     and the frosted cards pass in front of me. See portrait.js -->
-<div id="portraitLayer" aria-hidden="true">
-  <div id="portraitGlow"></div>
-  <img class="pose" id="poseWaistcoat" src="farrukh-waistcoat.svg" alt="" width="364" height="1250" decoding="async" fetchpriority="high" />
-  <img class="pose" id="poseShirt" src="farrukh-shirt.svg" alt="" width="455" height="1250" decoding="async" />
-  <img class="pose" id="poseCrossed" src="farrukh-crossed.svg" alt="" width="480" height="1250" decoding="async" />
-  <img class="pose" id="poseMountain" src="farrukh-mountain.svg" alt="" width="387" height="1240" decoding="async" />
-  <img class="pose" id="poseBlazer" src="farrukh-blazer.svg" alt="" width="707" height="1250" decoding="async" />
-</div>
+<div id="loader" aria-hidden="true"><span>FS</span></div>
 
 <header class="site">
   <nav class="nav wrap" aria-label="Portfolio sections">
-    <a class="brand" href="#top"><span class="brand-mark">F</span> Farrukh Shahid</a>
+    <a class="brand" href="#top"><span class="brand-mark">FS</span> Farrukh Shahid</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Toolkit</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </div>
   </nav>
 </header>
 
 <main>
-  <!-- Hero. The 3D canvas sits behind everything, see hero-3d.js -->
+  <!-- Hero: one photo, only here, standing in front of the giant word -->
   <section class="hero">
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-fade" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="grid-floor" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="hero-word" id="heroWord" aria-hidden="true">PORTFOLIO</p>
 
-      <div class="hero-copy">
-        <p class="status"><span class="dot"></span> Open to work, Lahore, on-site and hybrid</p>
-        <p class="mono hello">Hi, I am</p>
-        <h1>Farrukh<br /><span class="serif">Shahid</span></h1>
-        <p class="role"><span id="typed">Software Developer</span><span class="caret" aria-hidden="true"></span></p>
-        <p class="lede">I am a 6th semester Software Engineering student at the University of Central Punjab (UCP), Lahore. I work across Java, C++ and Node.js, with a focus on backend development: APIs, databases, security and clean, well tested code. I build full stack web apps and Java applications, and I am looking for my first software role or internship.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary magnetic" href="#projects">See my projects</a>
-          <a class="btn btn-ghost magnetic" href="#contact">Contact me</a>
-          <a class="btn btn-ghost" href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status"><span class="dot"></span> Open to work, Lahore</p>
+          <h1><small>Hi, I am</small>Farrukh<br />Shahid</h1>
+          <p class="role">Software Developer</p>
+          <p class="lede">6th semester Software Engineering student at UCP, Lahore. I focus on backend development with Java, C++ and Node.js: APIs, databases, security and clean, well tested code.</p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#contact">Get in touch</a>
+            <a class="btn btn-ghost" href="#projects">My projects</a>
+          </div>
         </div>
-        <ul class="quick-facts">
-          <li><strong>BS Software Engineering</strong><span>UCP, in progress</span></li>
-          <li><strong>Backend focus</strong><span>APIs, databases, security</span></li>
-          <li><strong>Lahore, Pakistan</strong><span>On-site and hybrid</span></li>
-        </ul>
-      </div>
 
+        <div class="hero-space" aria-hidden="true"></div>
+
+        <aside class="hero-card">
+          <p class="mono kicker">Right now</p>
+          <p class="card-line">Student first, building every semester and looking for my first software role or internship.</p>
+          <div class="hero-stats">
+            <div><strong>4</strong><span>Projects on GitHub</span></div>
+            <div><strong>4</strong><span>Months backend internship</span></div>
+            <div><strong>26</strong><span>JUnit tests written</span></div>
+          </div>
+          <p class="muted small">Lahore, Pakistan. On-site and hybrid.</p>
+        </aside>
+      </div>
     </div>
+
+    <img class="hero-photo" id="heroPhoto" src="farrukh-mountain.svg" alt="Farrukh Shahid in a white t-shirt and jeans, arms crossed" width="387" height="1240" fetchpriority="high" decoding="async" />
+    <span class="chip chip-a" aria-hidden="true">Java</span>
+    <span class="chip chip-b" aria-hidden="true">Node.js</span>
+    <span class="chip chip-c" aria-hidden="true">React</span>
   </section>
 
-  <!-- Skills marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack">
-      <span>Java</span><span>C++</span><span>C</span><span>Node.js</span><span>React.js</span><span>MongoDB</span><span>SQL</span><span>Data Structures</span><span>Algorithms</span><span>OOP</span><span>Express</span><span>Tailwind</span>
-    </div>
-  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>JAVA</span><i>•</i><span>C++</span><i>•</i><span>NODE.JS</span><i>•</i><span>REACT</span><i>•</i><span>MONGODB</span><i>•</i><span>SQL</span><i>•</i><span>EXPRESS</span><i>•</i><span>TAILWIND</span><i>•</i><span>DSA</span><i>•</i><span>OOP</span><i>•</i>
+    <span>JAVA</span><i>•</i><span>C++</span><i>•</i><span>NODE.JS</span><i>•</i><span>REACT</span><i>•</i><span>MONGODB</span><i>•</i><span>SQL</span><i>•</i><span>EXPRESS</span><i>•</i><span>TAILWIND</span><i>•</i><span>DSA</span><i>•</i><span>OOP</span><i>•</i>
+  </div></div>
 
   <section class="section wrap" id="about">
-    <div class="section-head reveal">
-      <p class="mono kicker">01. About</p>
-      <h2>Who I am, and where I am <span class="serif">headed</span></h2>
-    </div>
-    <div class="two-col">
-      <div class="card reveal">
-        <p>I am a software engineering student at UCP, currently in my 6th semester, focused on backend development: designing APIs, modelling databases, keeping applications secure, and writing clean, well tested code.</p>
-        <p>I previously completed a four month internship as a Backend AI Engineer intern at FlyRank AI (Jun to Sep 2026), where I developed and maintained scalable backend services and server-side logic. That internship has now ended. I am currently a student at UCP, focused on my studies.</p>
-        <p>Alongside my studies I build full stack web projects and Java desktop applications, from an online electronics store to a bill splitter, with an emphasis on solid OOP design, careful exception handling and testing, so the logic is provably right.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Education</h3>
-        <p class="big-line">University of Central Punjab (UCP)</p>
-        <p class="muted">Bachelor's, Software Engineering<br />Oct 2023 to Oct 2027, 6th semester, in progress</p>
-        <h4>Coursework</h4>
-        <ul class="chips">
-          <li>Data Structures and Algorithms</li>
-          <li>Object Oriented Programming</li>
-          <li>Database Systems</li>
-          <li>Operating Systems</li>
-          <li>Computer Communication and Networks (CCN)</li>
-        </ul>
-        <h4>Focus</h4>
-        <p class="muted">Backend development, with React and Node.js web projects</p>
-        <h4>Activities</h4>
-        <p class="muted">Coding competitions, tech workshops and badminton</p>
-      </div>
-    </div>
+    <p class="mono label reveal">01. About</p>
+    <h2 class="huge reveal">Background<br /><span>&amp; Philosophy</span></h2>
+    <p class="big-para reveal">I am a software engineering student at UCP, currently in my 6th semester, focused on backend development. I completed a four month Backend AI Engineer internship at FlyRank AI, and alongside my studies I build full stack web projects and Java applications where the logic has to be <em>provably right.</em></p>
 
-    <!-- Quick facts in a bento grid, only real numbers -->
-    <div class="bento">
-      <div class="card bento-wide reveal">
-        <p class="mono kicker">Right now</p>
-        <h3>Student first, building every semester</h3>
-        <p class="muted">6th semester at UCP in Lahore, turning coursework into working software. My strongest work so far is a full stack electronics store and tested Java desktop apps.</p>
-        <ul class="chips"><li>Lahore</li><li>On-site and hybrid</li><li>Open to internships and junior roles</li></ul>
-      </div>
-      <div class="card stat reveal"><strong><span class="count" data-count="4">4</span></strong><span>projects on GitHub</span></div>
-      <div class="card stat reveal"><strong><span class="count" data-count="4">4</span></strong><span>months backend internship</span></div>
-      <div class="card stat reveal"><strong><span class="count" data-count="26">26</span></strong><span>JUnit tests in Dost Bill Splitter</span></div>
-      <div class="card bento-code reveal" aria-hidden="true">
-        <p class="mono code-line"><span class="c-key">const</span> farrukh = {</p>
-        <p class="mono code-line indent">focus: <span class="c-str">"backend"</span>,</p>
-        <p class="mono code-line indent">stack: [<span class="c-str">"Java"</span>, <span class="c-str">"Node.js"</span>, <span class="c-str">"React"</span>],</p>
-        <p class="mono code-line indent">learning: <span class="c-key">true</span></p>
-        <p class="mono code-line">};</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="experience">
-    <div class="section-head reveal">
-      <p class="mono kicker">02. Experience</p>
-      <h2>Where I have <span class="serif">worked</span> so far</h2>
-    </div>
-    <div class="timeline">
-      <article class="card timeline-item reveal">
-        <p class="mono when">Jun 2026 to Sep 2026, 4 months, remote</p>
-        <h3>Backend AI Engineer, Intern</h3>
-        <p class="where">FlyRank AI, internship (completed)</p>
-        <p class="muted">Completed a four month internship developing and maintaining scalable backend services and server-side logic.</p>
-        <ul class="chips"><li>Backend services</li><li>Server-side logic</li><li>APIs</li></ul>
+    <div class="about-grid">
+      <article class="card reveal">
+        <p class="mono kicker">Education</p>
+        <h3>University of Central Punjab (UCP)</h3>
+        <p class="muted">Bachelor's, Software Engineering. Oct 2023 to Oct 2027, 6th semester, in progress.</p>
+        <ul class="chips"><li>Data Structures and Algorithms</li><li>OOP</li><li>Database Systems</li><li>Operating Systems</li><li>Computer Communication and Networks (CCN)</li></ul>
+        <p class="muted">Activities: coding competitions, tech workshops and badminton.</p>
       </article>
-      <article class="card timeline-item reveal">
-        <p class="mono when">Aug 2023 to Nov 2023, 4 months, full-time</p>
-        <h3>Call Center Operator</h3>
-        <p class="where">Saving Solutions</p>
-        <p class="muted">Made 40+ outbound calls each day to potential customers, explained the company's services, and handled customer service and support queries.</p>
-        <ul class="chips"><li>Customer Service</li><li>Customer Support</li><li>Team Management</li></ul>
-      </article>
+      <article class="card reveal"><p class="mono step">01</p><h3>Understand first</h3><p class="muted">I break the problem down, plan the data and the classes, and only then start coding.</p></article>
+      <article class="card reveal"><p class="mono step">02</p><h3>Build in small parts</h3><p class="muted">Backend, database and screens in clear modules, with commits that show the work step by step.</p></article>
+      <article class="card reveal"><p class="mono step">03</p><h3>Test and document</h3><p class="muted">JUnit tests where the logic matters, careful exception handling, and a README someone else can follow.</p></article>
     </div>
   </section>
 
   <section class="section wrap" id="projects">
-    <div class="section-head reveal">
-      <p class="mono kicker">03. Projects</p>
-      <h2>Selected <span class="serif">work</span></h2>
-      <p class="muted section-note">My full stack store comes first, then the Java builds from my coursework and practice. Everything is open on GitHub.</p>
-    </div>
+    <p class="mono label reveal">02. Projects</p>
+    <h2 class="huge reveal">Things I have<br /><span>Built</span></h2>
+    <p class="muted section-note reveal">My full stack store comes first, then the Java builds from my coursework and practice. Everything is open on GitHub.</p>
 
-    <!-- Featured project -->
-    <article class="card featured tilt reveal" data-tilt="4">
-      <div class="featured-visual"><img class="project-shot" src="vortex-home.svg" alt="Vortex online electronics store home page" width="1000" height="399" loading="lazy" decoding="async" /></div>
+    <article class="card featured reveal">
+      <div class="featured-visual"><img src="vortex-home.svg" alt="Vortex online electronics store home page" width="1000" height="399" loading="lazy" decoding="async" /></div>
       <div>
-        <p class="mono kicker">Featured project, full stack web app</p>
+        <p class="mono kicker">Featured, full stack web app</p>
         <h3 class="project-title">Vortex Electronic Store</h3>
         <p class="muted">An online electronics store built together with <strong class="ink">Muhammad Affan Ul Abidin</strong>. We both worked on the frontend and the backend, from the product pages and cart to the APIs and the database. It was our AWP project at UCP, and the clean code is public on GitHub.</p>
-        <ul class="chips">
-          <li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
-        </ul>
+        <ul class="chips"><li class="chip-red">Full stack</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
         <div class="case-grid">
           <div><h4>The idea</h4><p class="muted">A complete online store for electronics, not just a landing page. Products, cart and checkout flow on the front, real APIs and a database behind it.</p></div>
-          <div><h4>What we built</h4><p class="muted">React pages with Tailwind styling, a Node.js and Express backend, and MongoDB for products and orders. Code cleaned and published module by module.</p></div>
-          <div><h4>My part</h4><p class="muted">Affan and I shared the work properly. We both wrote frontend and backend code, reviewed each other, and presented it together.</p></div>
           <div><h4>What I learned</h4><p class="muted">How a frontend and an API actually fit together, keeping secrets out of public code, and shipping as a team instead of alone.</p></div>
         </div>
-        <a class="btn btn-primary btn-small magnetic" href="https://github.com/farrukhshahid25/Vortex-Electronic-Store" target="_blank" rel="noopener">View code on GitHub</a>
+        <a class="btn btn-red btn-small" href="https://github.com/farrukhshahid25/Vortex-Electronic-Store" target="_blank" rel="noopener">View code on GitHub</a>
       </div>
     </article>
 
     <div class="project-grid">
-      <article class="card project tilt reveal" data-tilt="6">
-        <p class="mono project-no">P.02, Java desktop app</p>
-        <div class="project-visual visual-bill" aria-hidden="true"><div class="window"><i></i><i></i><i></i></div><div class="receipt"><span></span><span class="short"></span><span></span><b>16% GST</b><span class="total"></span></div></div>
-        <h3>Dost Bill Splitter</h3>
-        <p class="muted">Split fair, stay friends. Divides restaurant bills equally, or itemized per person with 16% GST and tip worked out from exactly what each person ordered, then makes a digital receipt you can copy into your WhatsApp group. Clean OOP, custom exception handling and 26 JUnit 5 tests covering the maths.</p>
-        <ul class="chips"><li>Java</li><li>Java Swing</li><li>OOP</li><li>JUnit 5</li></ul>
-        <a class="code-link mono" href="https://github.com/farrukhshahid25/Dost-Bill-Spliter" target="_blank" rel="noopener">github.com/farrukhshahid25/Dost-Bill-Spliter</a>
+      <article class="card project reveal">
+        <p class="mono kicker">P.02, Java desktop app</p><h3>Dost Bill Splitter</h3>
+        <p class="muted">Split fair, stay friends. Divides restaurant bills equally, or itemized per person with 16% GST and tip worked out from exactly what each person ordered, then makes a digital receipt you can copy into your WhatsApp group.</p>
+        <ul class="chips"><li class="chip-red">26 JUnit tests</li><li>Java Swing</li><li>OOP</li><li>JUnit 5</li></ul>
+        <a class="code-link mono" href="https://github.com/farrukhshahid25/Dost-Bill-Spliter" target="_blank" rel="noopener">View on GitHub ↗</a>
       </article>
-
-      <article class="card project tilt reveal" data-tilt="6">
-        <p class="mono project-no">P.03, Java desktop app</p>
-        <div class="project-visual visual-books" aria-hidden="true"><div class="window"><i></i><i></i><i></i></div><div class="shelf"><span></span><span></span><span></span><span></span><span></span></div></div>
-        <h3>Library Book Issue System</h3>
+      <article class="card project reveal">
+        <p class="mono kicker">P.03, Java desktop app</p><h3>Library Book Issue System</h3>
         <p class="muted">A Java Swing desktop application to issue and manage library books, built to practise Core Java and OOP, with student records, book categories and issue and return tracking.</p>
-        <ul class="chips"><li>Java</li><li>Java Swing</li><li>OOP</li><li>Core Java</li></ul>
-        <a class="code-link mono" href="https://github.com/farrukhshahid25/LibraryBookIssueSystem" target="_blank" rel="noopener">github.com/farrukhshahid25/LibraryBookIssueSystem</a>
+        <ul class="chips"><li>Java</li><li>Java Swing</li><li>OOP</li></ul>
+        <a class="code-link mono" href="https://github.com/farrukhshahid25/LibraryBookIssueSystem" target="_blank" rel="noopener">View on GitHub ↗</a>
       </article>
-
-      <article class="card project tilt reveal" data-tilt="6">
-        <p class="mono project-no">P.04, Java desktop app</p>
-        <div class="project-visual visual-hospital" aria-hidden="true"><div class="window"><i></i><i></i><i></i></div><div class="cross"></div><div class="rows"><span></span><span></span><span></span></div></div>
-        <h3>Hospital Management System</h3>
+      <article class="card project reveal">
+        <p class="mono kicker">P.04, Java desktop app</p><h3>Hospital Management System</h3>
         <p class="muted">A Java hospital management system project for organising hospital records and day to day management tasks.</p>
         <ul class="chips"><li>Java</li><li>OOP</li><li>Desktop app</li></ul>
-        <a class="code-link mono" href="https://github.com/farrukhshahid25/Hospital-Management-System" target="_blank" rel="noopener">github.com/farrukhshahid25/Hospital-Management-System</a>
+        <a class="code-link mono" href="https://github.com/farrukhshahid25/Hospital-Management-System" target="_blank" rel="noopener">View on GitHub ↗</a>
       </article>
     </div>
   </section>
 
-
-
-  <section class="section wrap" id="build">
-    <div class="section-head reveal">
-      <p class="mono kicker">04. What I build</p>
-      <h2>Things I can <span class="serif">build</span> for a team</h2>
-    </div>
-    <div class="build-grid">
-      <article class="card build-card reveal"><h3>Full stack web apps</h3><p class="muted">React pages with a real backend behind them, like the Vortex electronics store.</p><a class="arrow-circle" href="#projects" aria-label="See full stack project">&#8599;</a></article>
-      <article class="card build-card reveal"><h3>Backend APIs</h3><p class="muted">Node.js and Express services, clean routes, and server side logic that stays secure.</p><a class="arrow-circle" href="#experience" aria-label="See backend experience">&#8599;</a></article>
-      <article class="card build-card reveal"><h3>Java desktop apps</h3><p class="muted">Java Swing applications with solid OOP design, from bill splitting to library records.</p><a class="arrow-circle" href="#projects" aria-label="See Java projects">&#8599;</a></article>
-      <article class="card build-card reveal"><h3>Databases and testing</h3><p class="muted">MongoDB and SQL modelling, plus JUnit tests where the logic has to be provably right.</p><a class="arrow-circle" href="#skills" aria-label="See skills">&#8599;</a></article>
-    </div>
-  </section>
-
-  <section class="section wrap" id="process">
-    <div class="section-head reveal">
-      <p class="mono kicker">05. How I work</p>
-      <h2>Simple process, honest <span class="serif">code</span></h2>
-    </div>
-    <div class="process-grid">
-      <article class="card process-card reveal"><p class="mono step-no">01</p><h3>Understand first</h3><p class="muted">I break the problem down, plan the data and the classes, and only then start coding.</p></article>
-      <article class="card process-card reveal"><p class="mono step-no">02</p><h3>Build in small parts</h3><p class="muted">Backend, database and screens in clear modules, with commits that show the work step by step.</p></article>
-      <article class="card process-card reveal"><p class="mono step-no">03</p><h3>Test and document</h3><p class="muted">JUnit tests where the logic matters, careful exception handling, and a README someone else can follow.</p></article>
+  <section class="section wrap" id="experience">
+    <p class="mono label reveal">03. Experience</p>
+    <h2 class="huge reveal">Experience</h2>
+    <div class="exp-grid">
+      <div class="pinned reveal">
+        <strong>4</strong>
+        <p>Months of backend internship, completed at FlyRank AI in 2026.</p>
+        <p class="muted small">Now back to studies at UCP, building every semester.</p>
+      </div>
+      <div class="timeline">
+        <article class="card reveal">
+          <p class="mono when">Jun 2026 to Sep 2026, remote</p>
+          <h3>Backend AI Engineer, Intern</h3>
+          <p class="where">FlyRank AI, internship (completed)</p>
+          <p class="muted">Completed a four month internship developing and maintaining scalable backend services and server-side logic. That internship has now ended.</p>
+          <ul class="chips"><li>Backend services</li><li>Server-side logic</li><li>APIs</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="mono when">Oct 2023 to Oct 2027, in progress</p>
+          <h3>BS Software Engineering</h3>
+          <p class="where">University of Central Punjab (UCP), Lahore</p>
+          <p class="muted">6th semester. Coursework includes Data Structures and Algorithms, Database Systems, Operating Systems and Computer Communication and Networks (CCN).</p>
+        </article>
+        <article class="card reveal">
+          <p class="mono when">Aug 2023 to Nov 2023, full-time</p>
+          <h3>Call Center Operator</h3>
+          <p class="where">Saving Solutions</p>
+          <p class="muted">Made 40+ outbound calls each day to potential customers, explained the company's services, and handled customer service and support queries.</p>
+          <ul class="chips"><li>Customer Service</li><li>Customer Support</li><li>Team Management</li></ul>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="section wrap" id="skills">
-    <div class="section-head reveal">
-      <p class="mono kicker">06. Skills</p>
-      <h2>Tools I <span class="serif">trust</span></h2>
-    </div>
-
+    <p class="mono label reveal">04. Toolkit</p>
+    <h2 class="huge reveal">The Toolkit</h2>
     <div class="stack-grid">
-      <div class="card stack-card reveal"><h3>Languages</h3><ul class="chips"><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>SQL</li></ul></div>
-      <div class="card stack-card reveal"><h3>Frontend</h3><ul class="chips"><li>React.js</li><li>Vite</li><li>Tailwind</li><li>CSS</li><li>Java Swing</li></ul></div>
-      <div class="card stack-card reveal"><h3>Backend</h3><ul class="chips"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Security basics</li></ul></div>
-      <div class="card stack-card reveal"><h3>Data and tools</h3><ul class="chips"><li>MongoDB</li><li>SQL and DBMS</li><li>Git and GitHub</li><li>JUnit 5</li></ul></div>
-    </div>
-    <div class="two-col">
-      <div class="card reveal">
-        <h3>Languages and technologies</h3>
-        <p class="muted">What I write code in and build with, day to day.</p>
-        <ul class="skill-list">
-          <li><span>Java</span><small>Primary</small></li>
-          <li><span>C++</span><small>Core</small></li>
-          <li><span>C</span><small>Core</small></li>
-          <li><span>Node.js and Express</span><small>Backend</small></li>
-          <li><span>React.js</span><small>Frontend</small></li>
-          <li><span>MongoDB</span><small>Database</small></li>
-          <li><span>SQL and DBMS</span><small>Database</small></li>
-          <li><span>CSS and Tailwind</span><small>Styling</small></li>
-          <li><span>SQL Architecture</span><small>Design</small></li>
-        </ul>
-      </div>
-      <div class="card reveal">
-        <h3>Foundations and strengths</h3>
-        <p class="muted">The computer science core and the working habits that come with it.</p>
-        <ul class="skill-list">
-          <li><span>Data Structures</span><small>Core CS</small></li>
-          <li><span>Algorithms</span><small>Core CS</small></li>
-          <li><span>OOP</span><small>Core CS</small></li>
-          <li><span>Operating Systems</span><small>Core CS</small></li>
-          <li><span>Technical Documentation</span><small>Practice</small></li>
-          <li><span>Problem Solving</span><small>Practice</small></li>
-          <li><span>Analytical Skills</span><small>Practice</small></li>
-          <li><span>Team Management</span><small>Practice</small></li>
-        </ul>
-      </div>
+      <div class="card reveal"><h3>Languages</h3><ul class="chips"><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>SQL</li></ul></div>
+      <div class="card reveal"><h3>Frontend</h3><ul class="chips"><li>React.js</li><li>Vite</li><li>Tailwind</li><li>CSS</li><li>Java Swing</li></ul></div>
+      <div class="card reveal"><h3>Backend &amp; APIs</h3><ul class="chips"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Security basics</li></ul></div>
+      <div class="card reveal"><h3>Database &amp; Tools</h3><ul class="chips"><li>MongoDB</li><li>SQL and DBMS</li><li>Git and GitHub</li><li>JUnit 5</li></ul></div>
+      <div class="card reveal"><h3>Foundations</h3><ul class="chips"><li>Data Structures</li><li>Algorithms</li><li>OOP</li><li>Operating Systems</li><li>Technical Documentation</li></ul></div>
+      <div class="card statement reveal"><h3>Still a student. Already shipping real projects, and learning fast.</h3></div>
     </div>
   </section>
 
-  <section class="section wrap" id="contact">
-    <div class="contact-card reveal">
-      <p class="mono kicker">07. Contact</p>
-      <h2 class="contact-title">Have a role in <span class="serif">mind?</span></h2>
-      <p class="muted">My code is on GitHub, my profile is on LinkedIn, and my inbox is open. I am based in Lahore and open to on-site and hybrid opportunities.</p>
-      <div class="contact-pills">
-        <a class="btn btn-primary magnetic" href="mailto:farrukhshahid2005@gmail.com">Email me</a>
-        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <div class="contact-grid">
-        <a class="contact-link" href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">
-          <small class="mono">GitHub</small><strong>github.com/farrukhshahid25</strong>
-        </a>
-        <a class="contact-link" href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">
-          <small class="mono">LinkedIn</small><strong>linkedin.com/in/farrukhshahid2005</strong>
-        </a>
-        <a class="contact-link" href="mailto:farrukhshahid2005@gmail.com">
-          <small class="mono">Email</small><strong>farrukhshahid2005@gmail.com</strong>
-        </a>
-      </div>
-
-      <form class="contact-form" id="contactForm">
-        <div class="form-row">
-          <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Your name" /></label>
-          <label>Subject<input name="subject" type="text" required placeholder="Internship, project, or just hello" /></label>
+  <section class="section wrap contact" id="contact">
+    <p class="mono label reveal">05. Contact</p>
+    <h2 class="huge reveal">Let's build<br /><span>Something bold.</span></h2>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="muted">My code is on GitHub, my profile is on LinkedIn, and my inbox is open. I am based in Lahore and open to on-site and hybrid opportunities.</p>
+        <div class="contact-links">
+          <a href="mailto:farrukhshahid2005@gmail.com"><small class="mono">Email</small><strong>farrukhshahid2005@gmail.com</strong></a>
+          <a href="https://github.com/farrukhshahid25" target="_blank" rel="noopener"><small class="mono">GitHub</small><strong>github.com/farrukhshahid25</strong></a>
+          <a href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener"><small class="mono">LinkedIn</small><strong>linkedin.com/in/farrukhshahid2005</strong></a>
         </div>
-        <label>Message<textarea name="message" rows="4" required placeholder="Write your message here"></textarea></label>
-        <div class="form-actions">
-          <button class="btn btn-primary magnetic" type="submit">Open in your email app</button>
-          <button class="btn btn-ghost" type="button" id="copyEmail">Copy my email</button>
-          <span class="muted form-note" id="formNote" aria-live="polite">No backend here, this simply prepares an email to me.</span>
-        </div>
-      </form>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Your name" /></label>
+            <label>Subject<input name="subject" type="text" required placeholder="Internship, project, or just hello" /></label>
+          </div>
+          <label>Message<textarea name="message" rows="4" required placeholder="Write your message here"></textarea></label>
+          <div class="form-actions">
+            <button class="btn btn-red" type="submit">Open in your email app</button>
+            <button class="btn btn-ghost" type="button" id="copyEmail">Copy my email</button>
+            <span class="muted small" id="formNote" aria-live="polite">No backend here, this simply prepares an email to me.</span>
+          </div>
+        </form>
+      </div>
+      <div class="sphere-wrap reveal" aria-hidden="true"><canvas id="sphere" width="520" height="520"></canvas></div>
     </div>
+    <p class="watermark" aria-hidden="true">FARRUKH SHAHID</p>
   </section>
 </main>
 
-<footer class="wrap footer-grid" id="siteFooter">
-  <div><p><strong>Farrukh Shahid</strong></p><p class="muted">Software developer and UCP student in Lahore, building full stack web apps and Java applications.</p></div>
-  <nav aria-label="Footer sections"><h4>Sections</h4><a href="#about">About</a><a href="#projects">Projects</a><a href="#build">What I build</a><a href="#skills">Skills</a></nav>
-  <nav aria-label="Connect"><h4>Connect</h4><a href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:farrukhshahid2005@gmail.com">Email</a></nav>
-  <div><p class="muted">2026, Lahore, Pakistan.<br />Built with plain HTML, CSS and JavaScript.</p><a href="#top">Back to top</a></div>
+<footer class="wrap">
+  <p><strong>Farrukh Shahid</strong> <span class="muted">2026, Lahore, Pakistan. Built with plain HTML, CSS and JavaScript.</span></p>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<a class="to-top" href="#top" id="toTop" aria-label="Back to top">Top</a>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script defer src="hero-3d.js"></script>
 <script defer src="script.js"></script>
-<script defer src="interactions.js"></script>
-<script defer src="portrait.js"></script>
+<script defer src="sphere.js"></script>
 </body>
 </html>
