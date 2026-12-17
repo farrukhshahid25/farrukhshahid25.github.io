@@ -450,3 +450,54 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
   .watermark{margin-top:34px}
 }
 @media (max-width:1020px){.card-foot{font-size:.66rem;letter-spacing:.1em}}
+
+/* ---------- v13: no empty right side ----------
+   The About paragraph no longer sits alone on the left half. An honest
+   at a glance card balances it, built by its own registered arrow, so
+   that arrow also flies to the gola and comes back here. */
+.about-intro{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:stretch;margin:0 0 36px}
+.about-intro .big-para{margin:0;align-self:center;max-width:none}
+.at-a-glance{padding:26px 28px 22px;background:
+  radial-gradient(80% 90% at 100% 0%,rgba(241,22,7,.17),transparent 58%),
+  linear-gradient(165deg,#171111,#0e0c0c)}
+.glance-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.glance-head .kicker{margin:0}
+.glance-status{margin:0;display:inline-flex;gap:8px;align-items:center;font-size:.84rem;font-weight:700;
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:rgba(7,7,7,.55)}
+.glance-status .dot{background:#0acf83;box-shadow:0 0 10px #0acf83}
+.glance-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.glance-stats>div{padding:18px 18px 16px 0;border-bottom:1px solid var(--line)}
+.glance-stats>div:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+.glance-stats strong{display:block;font-family:var(--display);font-size:52px;line-height:.95;letter-spacing:.01em}
+.glance-stats span{display:block;margin-top:7px;color:var(--muted);font-size:.88rem;line-height:1.4}
+.g-red{color:var(--red2)} .g-yellow{color:#ffb800} .g-green{color:#0acf83} .g-blue{color:#1e8cff}
+.glance-rows{list-style:none;margin:6px 0 0;padding:0}
+.glance-rows li{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.glance-rows li:last-child{border-bottom:0;padding-bottom:2px}
+.glance-rows span{color:var(--red2);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.glance-rows b{font-size:.98rem;line-height:1.45}
+
+/* Projects: the note on the left, a real count strip on the right */
+.projects-intro{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:end;margin:0 0 30px}
+.projects-intro .section-note{margin:4px 0 0}
+.projects-meta{list-style:none;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:0;padding:0}
+.projects-meta li{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px 8px 12px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#d8d3cf;background:linear-gradient(165deg,#151111,#0d0b0b)}
+.projects-meta strong{font-family:var(--display);font-size:24px;line-height:1}
+
+@media (max-width:1020px){
+  .about-intro{gap:28px}
+  .glance-stats strong{font-size:44px}
+}
+@media (max-width:820px){
+  .about-intro{grid-template-columns:1fr;gap:26px}
+  .projects-intro{grid-template-columns:1fr;gap:18px;align-items:start}
+  .projects-meta{justify-content:flex-start}
+}
+@media (max-width:760px){
+  .at-a-glance{padding:22px 22px 18px}
+  .glance-stats strong{font-size:42px}
+  .glance-rows li{grid-template-columns:80px 1fr}
+  .projects-meta li{padding:7px 13px 7px 10px}
+}
