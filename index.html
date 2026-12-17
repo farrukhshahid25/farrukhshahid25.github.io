@@ -20,10 +20,11 @@
 <meta name="twitter:image" content="https://farrukhshahid25.github.io/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="animations.css" />
 <link rel="stylesheet" href="sections.css" />
+<link rel="stylesheet" href="premium.css" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
@@ -53,7 +54,7 @@
       <div class="hero-copy">
         <p class="status"><span class="dot"></span> Open to work, Lahore, on-site and hybrid</p>
         <p class="mono hello">Hi, I am</p>
-        <h1>Farrukh<br /><span class="grad">Shahid</span></h1>
+        <h1>Farrukh<br /><span class="serif">Shahid</span></h1>
         <p class="role"><span id="typed">Software Developer</span><span class="caret" aria-hidden="true"></span></p>
         <p class="lede">I am a 6th semester Software Engineering student at the University of Central Punjab (UCP), Lahore. I work across Java, C++ and Node.js, with a focus on backend development: APIs, databases, security and clean, well tested code. I build full stack web apps and Java applications, and I am looking for my first software role or internship.</p>
         <div class="hero-actions">
@@ -91,7 +92,7 @@
   <section class="section wrap" id="about">
     <div class="section-head reveal">
       <p class="mono kicker">01. About</p>
-      <h2>Who I am, and where I am headed</h2>
+      <h2>Who I am, and where I am <span class="serif">headed</span></h2>
     </div>
     <div class="two-col">
       <div class="card reveal">
@@ -142,7 +143,7 @@
   <section class="section wrap" id="experience">
     <div class="section-head reveal">
       <p class="mono kicker">02. Experience</p>
-      <h2>Where I have worked so far</h2>
+      <h2>Where I have <span class="serif">worked</span> so far</h2>
     </div>
     <div class="timeline">
       <article class="card timeline-item reveal">
@@ -165,15 +166,13 @@
   <section class="section wrap" id="projects">
     <div class="section-head reveal">
       <p class="mono kicker">03. Projects</p>
-      <h2>Selected work</h2>
+      <h2>Selected <span class="serif">work</span></h2>
       <p class="muted section-note">My full stack store comes first, then the Java builds from my coursework and practice. Everything is open on GitHub.</p>
     </div>
 
     <!-- Featured project -->
     <article class="card featured tilt reveal" data-tilt="4">
-      <div class="featured-visual" aria-hidden="true">
-        <div class="orbit"><span class="orbit-core">V</span><i class="sat s1"></i><i class="sat s2"></i><i class="sat s3"></i></div>
-      </div>
+      <div class="featured-visual"><img class="project-shot" src="vortex-home.svg" alt="Vortex online electronics store home page" /></div>
       <div>
         <p class="mono kicker">Featured project, full stack web app</p>
         <h3 class="project-title">Vortex Electronic Store</h3>
@@ -194,6 +193,7 @@
     <div class="project-grid">
       <article class="card project tilt reveal" data-tilt="6">
         <p class="mono project-no">P.02, Java desktop app</p>
+        <div class="project-visual visual-bill" aria-hidden="true"><div class="window"><i></i><i></i><i></i></div><div class="receipt"><span></span><span class="short"></span><span></span><b>16% GST</b><span class="total"></span></div></div>
         <h3>Dost Bill Splitter</h3>
         <p class="muted">Split fair, stay friends. Divides restaurant bills equally, or itemized per person with 16% GST and tip worked out from exactly what each person ordered, then makes a digital receipt you can copy into your WhatsApp group. Clean OOP, custom exception handling and 26 JUnit 5 tests covering the maths.</p>
         <ul class="chips"><li>Java</li><li>Java Swing</li><li>OOP</li><li>JUnit 5</li></ul>
@@ -202,6 +202,7 @@
 
       <article class="card project tilt reveal" data-tilt="6">
         <p class="mono project-no">P.03, Java desktop app</p>
+        <div class="project-visual visual-books" aria-hidden="true"><div class="window"><i></i><i></i><i></i></div><div class="shelf"><span></span><span></span><span></span><span></span><span></span></div></div>
         <h3>Library Book Issue System</h3>
         <p class="muted">A Java Swing desktop application to issue and manage library books, built to practise Core Java and OOP, with student records, book categories and issue and return tracking.</p>
         <ul class="chips"><li>Java</li><li>Java Swing</li><li>OOP</li><li>Core Java</li></ul>
@@ -210,6 +211,7 @@
 
       <article class="card project tilt reveal" data-tilt="6">
         <p class="mono project-no">P.04, Java desktop app</p>
+        <div class="project-visual visual-hospital" aria-hidden="true"><div class="window"><i></i><i></i><i></i></div><div class="cross"></div><div class="rows"><span></span><span></span><span></span></div></div>
         <h3>Hospital Management System</h3>
         <p class="muted">A Java hospital management system project for organising hospital records and day to day management tasks.</p>
         <ul class="chips"><li>Java</li><li>OOP</li><li>Desktop app</li></ul>
@@ -219,10 +221,24 @@
   </section>
 
 
+
+  <section class="section wrap" id="build">
+    <div class="section-head reveal">
+      <p class="mono kicker">04. What I build</p>
+      <h2>Things I can <span class="serif">build</span> for a team</h2>
+    </div>
+    <div class="build-grid">
+      <article class="card build-card reveal"><h3>Full stack web apps</h3><p class="muted">React pages with a real backend behind them, like the Vortex electronics store.</p><a class="arrow-circle" href="#projects" aria-label="See full stack project">&#8599;</a></article>
+      <article class="card build-card reveal"><h3>Backend APIs</h3><p class="muted">Node.js and Express services, clean routes, and server side logic that stays secure.</p><a class="arrow-circle" href="#experience" aria-label="See backend experience">&#8599;</a></article>
+      <article class="card build-card reveal"><h3>Java desktop apps</h3><p class="muted">Java Swing applications with solid OOP design, from bill splitting to library records.</p><a class="arrow-circle" href="#projects" aria-label="See Java projects">&#8599;</a></article>
+      <article class="card build-card reveal"><h3>Databases and testing</h3><p class="muted">MongoDB and SQL modelling, plus JUnit tests where the logic has to be provably right.</p><a class="arrow-circle" href="#skills" aria-label="See skills">&#8599;</a></article>
+    </div>
+  </section>
+
   <section class="section wrap" id="process">
     <div class="section-head reveal">
-      <p class="mono kicker">04. How I work</p>
-      <h2>Simple process, honest code</h2>
+      <p class="mono kicker">05. How I work</p>
+      <h2>Simple process, honest <span class="serif">code</span></h2>
     </div>
     <div class="process-grid">
       <article class="card process-card reveal"><p class="mono step-no">01</p><h3>Understand first</h3><p class="muted">I break the problem down, plan the data and the classes, and only then start coding.</p></article>
@@ -233,8 +249,8 @@
 
   <section class="section wrap" id="skills">
     <div class="section-head reveal">
-      <p class="mono kicker">05. Skills</p>
-      <h2>What I build with</h2>
+      <p class="mono kicker">06. Skills</p>
+      <h2>Tools I <span class="serif">trust</span></h2>
     </div>
 
     <div class="stack-grid">
@@ -278,9 +294,14 @@
 
   <section class="section wrap" id="contact">
     <div class="contact-card reveal">
-      <p class="mono kicker">06. Contact</p>
-      <h2>Let's talk</h2>
+      <p class="mono kicker">07. Contact</p>
+      <h2 class="contact-title">Have a role in <span class="serif">mind?</span></h2>
       <p class="muted">My code is on GitHub, my profile is on LinkedIn, and my inbox is open. I am based in Lahore and open to on-site and hybrid opportunities.</p>
+      <div class="contact-pills">
+        <a class="btn btn-primary magnetic" href="mailto:farrukhshahid2005@gmail.com">Email me</a>
+        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">GitHub</a>
+      </div>
       <div class="contact-grid">
         <a class="contact-link" href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">
           <small class="mono">GitHub</small><strong>github.com/farrukhshahid25</strong>
@@ -309,9 +330,11 @@
   </section>
 </main>
 
-<footer class="wrap">
-  <p><strong>Farrukh Shahid</strong><br /><span class="muted">2026, Lahore, Pakistan. Built with plain HTML, CSS and JavaScript.</span></p>
-  <a href="#top">Back to top</a>
+<footer class="wrap footer-grid">
+  <div><p><strong>Farrukh Shahid</strong></p><p class="muted">Software developer and UCP student in Lahore, building full stack web apps and Java applications.</p></div>
+  <nav aria-label="Footer sections"><h4>Sections</h4><a href="#about">About</a><a href="#projects">Projects</a><a href="#build">What I build</a><a href="#skills">Skills</a></nav>
+  <nav aria-label="Connect"><h4>Connect</h4><a href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:farrukhshahid2005@gmail.com">Email</a></nav>
+  <div><p class="muted">2026, Lahore, Pakistan.<br />Built with plain HTML, CSS and JavaScript.</p><a href="#top">Back to top</a></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
