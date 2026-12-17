@@ -23,10 +23,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="animations.css" />
+<link rel="stylesheet" href="sections.css" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
 <div id="progress" aria-hidden="true"></div>
+<div id="spotlight" aria-hidden="true"></div>
 
 <header class="site">
   <nav class="nav wrap" aria-label="Portfolio sections">
@@ -53,9 +55,10 @@
         <p class="mono hello">Hi, I am</p>
         <h1>Farrukh<br /><span class="grad">Shahid</span></h1>
         <p class="role"><span id="typed">Software Developer</span><span class="caret" aria-hidden="true"></span></p>
-        <p class="lede">I am a 6th semester Software Engineering student at the University of Central Punjab (UCP), Lahore. I work across Java, C++ and Node.js, with a focus on backend development: APIs, databases, security and clean, well tested code.</p>
+        <p class="lede">I am a 6th semester Software Engineering student at the University of Central Punjab (UCP), Lahore. I work across Java, C++ and Node.js, with a focus on backend development: APIs, databases, security and clean, well tested code. I build full stack web apps and Java applications, and I am looking for my first software role or internship.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn btn-primary magnetic" href="#projects">See my projects</a>
+          <a class="btn btn-ghost magnetic" href="#contact">Contact me</a>
           <a class="btn btn-ghost" href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -114,6 +117,26 @@
         <p class="muted">Coding competitions, tech workshops and badminton</p>
       </div>
     </div>
+
+    <!-- Quick facts in a bento grid, only real numbers -->
+    <div class="bento">
+      <div class="card bento-wide reveal">
+        <p class="mono kicker">Right now</p>
+        <h3>Student first, building every semester</h3>
+        <p class="muted">6th semester at UCP in Lahore, turning coursework into working software. My strongest work so far is a full stack electronics store and tested Java desktop apps.</p>
+        <ul class="chips"><li>Lahore</li><li>On-site and hybrid</li><li>Open to internships and junior roles</li></ul>
+      </div>
+      <div class="card stat reveal"><strong><span class="count" data-count="4">4</span></strong><span>projects on GitHub</span></div>
+      <div class="card stat reveal"><strong><span class="count" data-count="4">4</span></strong><span>months backend internship</span></div>
+      <div class="card stat reveal"><strong><span class="count" data-count="26">26</span></strong><span>JUnit tests in Dost Bill Splitter</span></div>
+      <div class="card bento-code reveal" aria-hidden="true">
+        <p class="mono code-line"><span class="c-key">const</span> farrukh = {</p>
+        <p class="mono code-line indent">focus: <span class="c-str">"backend"</span>,</p>
+        <p class="mono code-line indent">stack: [<span class="c-str">"Java"</span>, <span class="c-str">"Node.js"</span>, <span class="c-str">"React"</span>],</p>
+        <p class="mono code-line indent">learning: <span class="c-key">true</span></p>
+        <p class="mono code-line">};</p>
+      </div>
+    </div>
   </section>
 
   <section class="section wrap" id="experience">
@@ -158,7 +181,13 @@
         <ul class="chips">
           <li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
         </ul>
-        <a class="btn btn-primary btn-small" href="https://github.com/farrukhshahid25/Vortex-Electronic-Store" target="_blank" rel="noopener">View code on GitHub</a>
+        <div class="case-grid">
+          <div><h4>The idea</h4><p class="muted">A complete online store for electronics, not just a landing page. Products, cart and checkout flow on the front, real APIs and a database behind it.</p></div>
+          <div><h4>What we built</h4><p class="muted">React pages with Tailwind styling, a Node.js and Express backend, and MongoDB for products and orders. Code cleaned and published module by module.</p></div>
+          <div><h4>My part</h4><p class="muted">Affan and I shared the work properly. We both wrote frontend and backend code, reviewed each other, and presented it together.</p></div>
+          <div><h4>What I learned</h4><p class="muted">How a frontend and an API actually fit together, keeping secrets out of public code, and shipping as a team instead of alone.</p></div>
+        </div>
+        <a class="btn btn-primary btn-small magnetic" href="https://github.com/farrukhshahid25/Vortex-Electronic-Store" target="_blank" rel="noopener">View code on GitHub</a>
       </div>
     </article>
 
@@ -189,10 +218,30 @@
     </div>
   </section>
 
+
+  <section class="section wrap" id="process">
+    <div class="section-head reveal">
+      <p class="mono kicker">04. How I work</p>
+      <h2>Simple process, honest code</h2>
+    </div>
+    <div class="process-grid">
+      <article class="card process-card reveal"><p class="mono step-no">01</p><h3>Understand first</h3><p class="muted">I break the problem down, plan the data and the classes, and only then start coding.</p></article>
+      <article class="card process-card reveal"><p class="mono step-no">02</p><h3>Build in small parts</h3><p class="muted">Backend, database and screens in clear modules, with commits that show the work step by step.</p></article>
+      <article class="card process-card reveal"><p class="mono step-no">03</p><h3>Test and document</h3><p class="muted">JUnit tests where the logic matters, careful exception handling, and a README someone else can follow.</p></article>
+    </div>
+  </section>
+
   <section class="section wrap" id="skills">
     <div class="section-head reveal">
-      <p class="mono kicker">04. Skills</p>
+      <p class="mono kicker">05. Skills</p>
       <h2>What I build with</h2>
+    </div>
+
+    <div class="stack-grid">
+      <div class="card stack-card reveal"><h3>Languages</h3><ul class="chips"><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>SQL</li></ul></div>
+      <div class="card stack-card reveal"><h3>Frontend</h3><ul class="chips"><li>React.js</li><li>Vite</li><li>Tailwind</li><li>CSS</li><li>Java Swing</li></ul></div>
+      <div class="card stack-card reveal"><h3>Backend</h3><ul class="chips"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Security basics</li></ul></div>
+      <div class="card stack-card reveal"><h3>Data and tools</h3><ul class="chips"><li>MongoDB</li><li>SQL and DBMS</li><li>Git and GitHub</li><li>JUnit 5</li></ul></div>
     </div>
     <div class="two-col">
       <div class="card reveal">
@@ -229,7 +278,7 @@
 
   <section class="section wrap" id="contact">
     <div class="contact-card reveal">
-      <p class="mono kicker">05. Contact</p>
+      <p class="mono kicker">06. Contact</p>
       <h2>Let's talk</h2>
       <p class="muted">My code is on GitHub, my profile is on LinkedIn, and my inbox is open. I am based in Lahore and open to on-site and hybrid opportunities.</p>
       <div class="contact-grid">
@@ -243,6 +292,19 @@
           <small class="mono">Email</small><strong>farrukhshahid2005@gmail.com</strong>
         </a>
       </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Your name" /></label>
+          <label>Subject<input name="subject" type="text" required placeholder="Internship, project, or just hello" /></label>
+        </div>
+        <label>Message<textarea name="message" rows="4" required placeholder="Write your message here"></textarea></label>
+        <div class="form-actions">
+          <button class="btn btn-primary magnetic" type="submit">Open in your email app</button>
+          <button class="btn btn-ghost" type="button" id="copyEmail">Copy my email</button>
+          <span class="muted form-note" id="formNote">No backend here, this simply prepares an email to me.</span>
+        </div>
+      </form>
     </div>
   </section>
 </main>
@@ -255,5 +317,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="hero-3d.js"></script>
 <script src="script.js"></script>
+<script src="interactions.js"></script>
+<a class="to-top" href="#top" id="toTop" aria-label="Back to top">Top</a>
 </body>
 </html>

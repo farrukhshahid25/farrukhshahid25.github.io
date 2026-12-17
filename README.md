@@ -12,7 +12,8 @@ Live site: https://farrukhshahid25.github.io
 - Experience, including my Backend AI Engineer internship at FlyRank AI
 - Projects: Vortex Electronic Store (built with Muhammad Affan Ul Abidin),
   Dost Bill Splitter, Library Book Issue System and Hospital Management System
-- Skills and contact links
+- Skills grouped by area, how I work, and a contact form that prepares an email
+- A short case study for Vortex: the idea, what we built, my part, what I learned
 
 ## Built with
 
@@ -28,6 +29,8 @@ does not load, the site still works normally.
 - `animations.css` for the moving parts
 - `hero-3d.js` for the Three.js hero background
 - `script.js` for typing, tilt cards and scroll effects
+- `sections.css` for the bento facts, case study, process and contact form
+- `interactions.js` for the mouse spotlight, counters, active nav and contact form
 - `profile.jpg` and `og-image.png` for the photos
 
 ## Contact
