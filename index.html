@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#100811" />
+<link rel="canonical" href="https://farrukhshahid25.github.io/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <title>Farrukh Shahid, Software Developer</title>
 <meta name="description" content="Portfolio of Farrukh Shahid, a software developer and BS Software Engineering student at UCP, Lahore. Projects in Java, Node.js and React, experience and skills." />
@@ -20,7 +22,7 @@
 <meta name="twitter:image" content="https://farrukhshahid25.github.io/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="animations.css" />
 <link rel="stylesheet" href="sections.css" />
@@ -36,15 +38,15 @@
      and the frosted cards pass in front of me. See portrait.js -->
 <div id="portraitLayer" aria-hidden="true">
   <div id="portraitGlow"></div>
-  <img class="pose" id="poseNavy" src="farrukh-navy.svg" alt="" />
-  <img class="pose" id="poseWhite" src="farrukh-white.svg" alt="" />
-  <img class="pose" id="poseHeadphones" src="farrukh-headphones.svg" alt="" />
+  <img class="pose" id="poseFormal" src="farrukh-formal.svg" alt="" width="257" height="689" decoding="async" fetchpriority="high" />
+  <img class="pose" id="poseBlue" src="farrukh-blue.svg" alt="" width="506" height="1200" decoding="async" />
+  <img class="pose" id="poseWhite" src="farrukh-white.svg" alt="" width="349" height="1050" decoding="async" />
 </div>
 
 <header class="site">
   <nav class="nav wrap" aria-label="Portfolio sections">
     <a class="brand" href="#top"><span class="brand-mark">F</span> Farrukh Shahid</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
@@ -173,7 +175,7 @@
 
     <!-- Featured project -->
     <article class="card featured tilt reveal" data-tilt="4">
-      <div class="featured-visual"><img class="project-shot" src="vortex-home.svg" alt="Vortex online electronics store home page" /></div>
+      <div class="featured-visual"><img class="project-shot" src="vortex-home.svg" alt="Vortex online electronics store home page" width="1000" height="399" loading="lazy" decoding="async" /></div>
       <div>
         <p class="mono kicker">Featured project, full stack web app</p>
         <h3 class="project-title">Vortex Electronic Store</h3>
@@ -324,7 +326,7 @@
         <div class="form-actions">
           <button class="btn btn-primary magnetic" type="submit">Open in your email app</button>
           <button class="btn btn-ghost" type="button" id="copyEmail">Copy my email</button>
-          <span class="muted form-note" id="formNote">No backend here, this simply prepares an email to me.</span>
+          <span class="muted form-note" id="formNote" aria-live="polite">No backend here, this simply prepares an email to me.</span>
         </div>
       </form>
     </div>
@@ -338,11 +340,11 @@
   <div><p class="muted">2026, Lahore, Pakistan.<br />Built with plain HTML, CSS and JavaScript.</p><a href="#top">Back to top</a></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hero-3d.js"></script>
-<script src="script.js"></script>
-<script src="interactions.js"></script>
-<script src="portrait.js"></script>
 <a class="to-top" href="#top" id="toTop" aria-label="Back to top">Top</a>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="hero-3d.js"></script>
+<script defer src="script.js"></script>
+<script defer src="interactions.js"></script>
+<script defer src="portrait.js"></script>
 </body>
 </html>

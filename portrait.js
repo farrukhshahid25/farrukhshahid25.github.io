@@ -7,7 +7,7 @@
 //
 // Each stop below is one section: x is where my centre sits across
 // the screen, top and h are in screen heights, and poses are
-// [navy t-shirt, white t-shirt, headphones].
+// [formal shirt and tie, blue shalwar kameez, white t-shirt].
 
 (function () {
   var layer = document.getElementById("portraitLayer");
@@ -15,48 +15,68 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var poses = [
-    document.getElementById("poseNavy"),
-    document.getElementById("poseWhite"),
-    document.getElementById("poseHeadphones")
+    document.getElementById("poseFormal"),
+    document.getElementById("poseBlue"),
+    document.getElementById("poseWhite")
   ];
+  // The photos are cropped differently, so each pose gets its own
+  // size. That keeps my face about the same size when I swap pose.
+  var poseScale = [1.04, 0.96, 0.94];
   var glow = document.getElementById("portraitGlow");
 
   var desktop = [
-    // hero: big on the right, heading on the left
-    { id: null,         x: .78, top: .10, h: .96, o: 1, p: [1, 0, 0] },
-    // about: I glide to the left and the bento cards cover my torso
-    { id: "about",      x: .13, top: .16, h: .86, o: 1, p: [1, 0, 0] },
-    // experience: back to the right edge, timeline frosts over me
-    { id: "experience", x: .88, top: .18, h: .84, o: 1, p: [1, 0, 0] },
+    // hero: formal, full body on the right, heading on the left
+    { id: null,         x: .79, top: .09, h: .94, o: 1, p: [1, 0, 0] },
+    // about: blue, arms crossed on the left, bento cards cover my torso
+    { id: "about",      x: .12, top: .14, h: .90, o: 1, p: [0, 1, 0] },
+    // experience: formal again at the right edge, timeline frosts over me
+    { id: "experience", x: .89, top: .13, h: .90, o: 1, p: [1, 0, 0] },
     // projects: smaller companion, white t-shirt, cards pass in front
-    { id: "projects",   x: .90, top: .20, h: .78, o: 1, p: [0, 1, 0] },
-    // what I build: left again, frosted cards blur over my face
-    { id: "build",      x: .10, top: .16, h: .84, o: 1, p: [1, 0, 0] },
-    // skills: right side, behind the stack cards
-    { id: "skills",     x: .89, top: .18, h: .84, o: 1, p: [1, 0, 0] },
-    // contact: I rise in the centre behind the big glass card
-    { id: "contact",    x: .50, top: .10, h: .62, o: 1, p: [0, 0, 1] },
+    { id: "projects",   x: .90, top: .20, h: .80, o: 1, p: [0, 0, 1] },
+    // what I build: blue on the left, frosted cards blur over my face
+    { id: "build",      x: .10, top: .14, h: .90, o: 1, p: [0, 1, 0] },
+    // how I work: formal, right edge
+    { id: "process",    x: .90, top: .13, h: .90, o: 1, p: [1, 0, 0] },
+    // skills: blue, left behind the stack cards
+    { id: "skills",     x: .09, top: .14, h: .90, o: 1, p: [0, 1, 0] },
+    // contact: formal again, I rise in the centre behind the big glass card
+    { id: "contact",    x: .50, top: .06, h: .84, o: 1, p: [1, 0, 0] },
     // footer: slide away cleanly
-    { id: "siteFooter", x: .50, top: .34, h: .60, o: 0, p: [0, 0, 1] }
+    { id: "siteFooter", x: .50, top: .34, h: .88, o: 0, p: [1, 0, 0] }
+  ];
+
+  // Tablet: I stand under the hero text, then hug the edges smaller,
+  // so I am never behind the words you are reading.
+  var tablet = [
+    { id: null,         x: .74, top: .60, h: .56, o: 1, p: [1, 0, 0] },
+    { id: "about",      x: .10, top: .20, h: .72, o: 1, p: [0, 1, 0] },
+    { id: "experience", x: .91, top: .20, h: .72, o: 1, p: [1, 0, 0] },
+    { id: "projects",   x: .91, top: .24, h: .68, o: 1, p: [0, 0, 1] },
+    { id: "build",      x: .09, top: .20, h: .72, o: 1, p: [0, 1, 0] },
+    { id: "process",    x: .91, top: .20, h: .72, o: 1, p: [1, 0, 0] },
+    { id: "skills",     x: .09, top: .20, h: .72, o: 1, p: [0, 1, 0] },
+    { id: "contact",    x: .50, top: .03, h: .70, o: 1, p: [1, 0, 0] },
+    { id: "siteFooter", x: .50, top: .36, h: .70, o: 0, p: [1, 0, 0] }
   ];
 
   // On a phone I am smaller and hug the edges, but I still travel,
   // and the cards still pass in front of me.
   var mobile = [
-    { id: null,         x: .74, top: .56, h: .54, o: 1, p: [1, 0, 0] },
-    { id: "about",      x: .18, top: .15, h: .68, o: 1, p: [1, 0, 0] },
-    { id: "experience", x: .84, top: .15, h: .68, o: 1, p: [1, 0, 0] },
-    { id: "projects",   x: .85, top: .17, h: .64, o: 1, p: [0, 1, 0] },
-    { id: "build",      x: .15, top: .15, h: .68, o: 1, p: [1, 0, 0] },
-    { id: "skills",     x: .85, top: .15, h: .68, o: 1, p: [1, 0, 0] },
-    { id: "contact",    x: .50, top: .08, h: .48, o: 1, p: [0, 0, 1] },
-    { id: "siteFooter", x: .50, top: .36, h: .46, o: 0, p: [0, 0, 1] }
+    { id: null,         x: .74, top: .70, h: .50, o: 1, p: [1, 0, 0] },
+    { id: "about",      x: .16, top: .15, h: .68, o: 1, p: [0, 1, 0] },
+    { id: "experience", x: .86, top: .15, h: .68, o: 1, p: [1, 0, 0] },
+    { id: "projects",   x: .86, top: .18, h: .64, o: 1, p: [0, 0, 1] },
+    { id: "build",      x: .14, top: .15, h: .68, o: 1, p: [0, 1, 0] },
+    { id: "process",    x: .86, top: .15, h: .68, o: 1, p: [1, 0, 0] },
+    { id: "skills",     x: .14, top: .15, h: .68, o: 1, p: [0, 1, 0] },
+    { id: "contact",    x: .50, top: .03, h: .66, o: 1, p: [1, 0, 0] },
+    { id: "siteFooter", x: .50, top: .36, h: .68, o: 0, p: [1, 0, 0] }
   ];
 
   var stops = [], current = null;
 
   function measure() {
-    var list = window.innerWidth <= 640 ? mobile : desktop;
+    var list = window.innerWidth <= 640 ? mobile : window.innerWidth <= 900 ? tablet : desktop;
     var vh = window.innerHeight;
     stops = list.map(function (s) {
       var at = 0;
@@ -109,7 +129,7 @@
 
     poses.forEach(function (img, j) {
       if (!img) return;
-      img.style.height = (current.h * vh) + "px";
+      img.style.height = (current.h * vh * poseScale[j]) + "px";
       img.style.transform = "translate(" + (x) + "px," + y + "px) translateX(-50%)";
       img.style.opacity = Math.max(0, Math.min(1, current.p[j] * current.o));
     });
@@ -123,5 +143,7 @@
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   setTimeout(measure, 600);
+  // fonts can move the sections after first paint
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   requestAnimationFrame(frame);
 })();

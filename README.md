@@ -31,7 +31,10 @@ does not load, the site still works normally.
 - `script.js` for typing, tilt cards and scroll effects
 - `sections.css` for the bento facts, case study, process and contact form
 - `interactions.js` for the mouse spotlight, counters, active nav and contact form
-- `profile.jpg` and `og-image.png` for the photos
+- `premium.css` for the dark orange look and serif headings
+- `portrait.css` and `portrait.js` for my portrait that travels while you scroll
+- `farrukh-formal.svg`, `farrukh-blue.svg` and `farrukh-white.svg` for my cut out photos
+- `og-image.png` for the link preview
 
 ## Contact
 
