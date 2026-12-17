@@ -501,3 +501,31 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
   .glance-rows li{grid-template-columns:80px 1fr}
   .projects-meta li{padding:7px 13px 7px 10px}
 }
+
+/* ---------- v13b: headings in one straight line ----------
+   Long headings run the full width in one line, sized per heading so
+   the words fill the row. Short headings get a real note on the right
+   of the same row. No empty black beside a heading anywhere. */
+.huge.one-line{white-space:nowrap}
+.h-about{font-size:clamp(38px,8.4vw,112px)}
+.h-projects{font-size:clamp(38px,11.6vw,148px)}
+.h-contact{font-size:clamp(30px,7.8vw,104px)}
+.heading-row{display:grid;grid-template-columns:auto 1fr;gap:28px 56px;align-items:end;margin:0 0 28px}
+.heading-row .huge{margin:0;white-space:nowrap}
+#experience .heading-row{margin-bottom:14px}
+.heading-side{justify-self:end;max-width:430px;padding-bottom:10px}
+.heading-side p{margin:0 0 16px;color:var(--muted);font-size:1.02rem;line-height:1.6}
+.heading-side .projects-meta{justify-content:flex-start}
+.heading-side .projects-meta strong{font-size:20px}
+@media (max-width:1020px){
+  .heading-row{gap:20px 34px}
+  .heading-side{max-width:340px}
+}
+@media (max-width:820px){
+  /* phone: words wrap naturally at a readable size, nothing clipped */
+  .huge.one-line{white-space:normal}
+  .h-about,.h-projects{font-size:clamp(48px,13.5vw,84px)}
+  .h-contact{font-size:clamp(44px,12.5vw,78px)}
+  .heading-row{grid-template-columns:1fr;gap:16px;align-items:start}
+  .heading-side{justify-self:start;max-width:none;padding-bottom:0}
+}
