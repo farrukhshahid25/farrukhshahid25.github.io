@@ -2,8 +2,8 @@
 // The arrows do not just sit on the boxes, they MAKE the boxes: as you
 // scroll down, a coloured cursor grabs the top-left corner and drags
 // the rectangle out to the bottom-right, dimension tag and all, and
-// only then does the card fill in inside it. At the end all the arrows fly down
-// and make the gola (circle) themselves, no red dotted sphere.
+// only then does the card fill in inside it. At the end those same arrows all fly down
+// and make the gola themselves, then fly home when you scroll back up.
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var colours = ["#0acf83", "#ffb800", "#1e8cff", "#00c2d1", "#a259ff",
@@ -12,6 +12,8 @@
                "SQL", "Dev", "OOP", "DSA", "Build", "Code", "Web", "Apps", "Data",
                "Logic", "Ship", "Frame", "Box", "Draw", "Make"];
   var n = 0;
+  var allArrows = []; // ONE system: every arrow on the page lives here
+  function register(el, range) { el._range = range || 12; if (allArrows.indexOf(el) < 0) allArrows.push(el); return el; }
   // test hook: ?buildfreeze=0.55 pauses every box mid-drag for a screenshot
   var freeze = parseFloat(new URLSearchParams(location.search).get("buildfreeze"));
 
@@ -42,7 +44,7 @@
     var c = cursor(label, colours[n++ % colours.length]);
     if (cls) c.classList.add(cls);
     for (var k in style) c.style[k] = style[k];
-    parent.appendChild(c); wander(c, range || 20); return c;
+    parent.appendChild(c); register(c, range || 20); wander(c, range || 20); return c;
   }
 
   // hero: a handful floating in the black around him and on the card
@@ -59,6 +61,7 @@
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   function finish(el, instant) {
+    el._finished = true; el._built = true;
     var box = el._box, cur = el._cur;
     var W = el.offsetWidth, H = el.offsetHeight;
     el.classList.add("build-done");
@@ -79,6 +82,7 @@
       // no CSS transition fighting the drag, so there is no jump
       var from = el._last || [W, H], t0 = null;
       (function glide(now) {
+        if (cur._away) return;
         if (t0 === null) t0 = now;
         var p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3);
         cur.style.transform = "translate3d(" +
@@ -103,6 +107,7 @@
     var W = el.offsetWidth, H = el.offsetHeight, fill = el._fill;
     var ARRIVE = 300, DRAG = 950, start = null, lastDim = "";
     function frame(now) {
+      if (el._finished) return;
       if (start === null) start = now + (delay || 0);
       var t = now - start;
       if (t < 0) { requestAnimationFrame(frame); return; }
@@ -149,7 +154,7 @@
     el.appendChild(box);
     var cur = cursor(words[i % words.length], colour);
     cur.classList.add("builder-cursor");
-    el.appendChild(cur);
+    el.appendChild(cur); register(cur, 12);
     el._box = box; el._cur = cur; el._dim = box.querySelector(".bb-dim");
     el._fill = box.querySelector(".bb-fill");
   });
@@ -189,67 +194,144 @@
     }
   }
 
-  /* ---------------- finale: saray arrows neechay aker gola banatay hain ----
-     Like the video, the circle at the end is NOT a red dotted sphere.
-     All the colourful cursor arrows fly in from above and the sides
-     and assemble themselves into the gola: outer, middle and inner
-     rings of arrows, then the rings slowly orbit, arrows upright. */
+  /* ---------------- finale: the REAL arrows make the gola ----------------
+     No second set of arrows and no red sphere. Every cursor on the
+     page (hero, the ones that built each box, the extra Vortex one)
+     is registered in allArrows. When the gola scrolls into view those
+     very DOM nodes leave their cards, stream down from the top of the
+     screen and assemble into the circle, so not one arrow is left
+     above. Scroll back up and they gradually fly home again, nearest
+     sections first, each to its own card corner. */
   var gola = document.getElementById("cursorGola");
   if (gola) {
     var golaFreeze = parseFloat(new URLSearchParams(location.search).get("golafreeze"));
-    var small = Math.min(window.innerWidth, 9999) < 760;
-    var rings = small
-      ? [{ n: 14, r: .395, speed:  .028 }, { n: 10, r: .305, speed: -.040 }, { n: 6, r: .155, speed: .055 }]
-      : [{ n: 18, r: .435, speed:  .028 }, { n: 12, r: .320, speed: -.040 }, { n: 7, r: .165, speed: .055 }];
-    var labels = ["Java","React","Node","SQL","API","UI","Git","C++","Mongo","Test","Build","Dev",
-                  "Web","DSA","OOP","Code","Data","Ship","Apps","Logic","UCP","Hello","Team","Work",
-                  "Make","Draw","Frame","Box","Logic","Apps","Ship","Code","Dev","API","UI","Java","Git"];
-    var arrows = [], li = 0;
-    rings.forEach(function (ring, ri) {
-      for (var i = 0; i < ring.n; i++, li++) {
-        var c = cursor(labels[li % labels.length], colours[li % colours.length]);
-        c.classList.add("gola-cursor");
-        gola.appendChild(c);
-        // scattered start: mostly high above the gola, a few in from the sides
-        var side = li % 5 === 4;
-        arrows.push({
-          el: c, r: ring.r, speed: ring.speed,
-          a: (i / ring.n) * Math.PI * 2 + ri * .45,
-          delay: ri * 220 + i * 38,
-          sx: side ? (li % 2 ? -1.05 : 1.05) : (Math.sin(li * 12.9898) * .82),
-          sy: side ? -.35 - (li % 3) * .22 : -.95 - ((li * 37) % 70) / 100,
-          phase: li * 1.7
-        });
-      }
-    });
-    var t0 = null;
-    function drawGola(now) {
-      var S = gola.clientWidth || 460, C = S / 2;
-      if (t0 === null) t0 = now;
-      var t = now - t0, orbit = Math.max(0, t - 1500) / 1000;
-      arrows.forEach(function (p) {
-        var prog = !isNaN(golaFreeze) ? golaFreeze
-          : reduced ? 1 : Math.max(0, Math.min(1, (t - p.delay) / 1350));
-        var e = 1 - Math.pow(1 - prog, 3);
-        var ang = p.a + (reduced || !isNaN(golaFreeze) ? 0 : orbit * p.speed * Math.PI * 2 * .16);
-        var bob = (reduced || prog < 1) ? 0 : Math.sin(now / 700 + p.phase) * 3;
-        var fx = C + Math.cos(ang) * p.r * S, fy = C + Math.sin(ang) * p.r * S + bob;
-        var x = (C + p.sx * S) + (fx - (C + p.sx * S)) * e;
-        var y = (C + p.sy * S) + (fy - (C + p.sy * S)) * e;
-        p.el.style.opacity = prog <= 0 ? 0 : Math.min(1, prog * 5);
-        p.el.style.transform = "translate(" + (x - 9).toFixed(1) + "px," + (y - 9).toFixed(1) +
-          "px) rotate(" + ((1 - e) * 24).toFixed(1) + "deg)";
+    var overlay = document.createElement("div");
+    overlay.id = "cursorOverlay"; overlay.setAttribute("aria-hidden", "true");
+    document.body.appendChild(overlay);
+    var state = "home", phaseT0 = 0, looping = false, slots = [];
+
+    function makeSlots(total) {
+      var outer = Math.ceil(total * .5), mid = Math.ceil(total * .31);
+      var rings = [{ n: outer, r: .425, speed: .028 }, { n: mid, r: .305, speed: -.040 },
+                   { n: total - outer - mid, r: .165, speed: .055 }];
+      slots = [];
+      rings.forEach(function (ring, ri) {
+        for (var i = 0; i < ring.n; i++)
+          slots.push({ r: ring.r, speed: ring.speed, a: (i / ring.n) * Math.PI * 2 + ri * .45, ring: ri });
       });
-      if (isNaN(golaFreeze) && !reduced) requestAnimationFrame(drawGola);
     }
-    gola._start = function () { if (t0 === null) requestAnimationFrame(drawGola); };
-    if (!isNaN(golaFreeze) || reduced) gola._start();
-    else if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en, o) {
-        if (en[0].isIntersecting) { gola._start(); o.disconnect(); }
-      }, { threshold: 0.18 }).observe(gola);
-    } else gola._start();
-    window.__golaArrows = arrows.length;
+    function stopWander(el) {
+      if (el.firstChild && el.firstChild.getAnimations)
+        el.firstChild.getAnimations().forEach(function (a) { a.cancel(); });
+    }
+    function restore(el) {
+      var h = el._home; if (!h) return;
+      el._away = false;
+      el.classList.remove("flying", "gola-cursor");
+      h.parent.appendChild(el);
+      el.style.cssText = h.css;
+      wander(el, el._range);
+    }
+    function gather() {
+      // every box finished first, so no arrow is mid-drag when it leaves
+      targets.forEach(function (el) { if (!el._finished && el._cur) finish(el, true); });
+      makeSlots(allArrows.length);
+      // capture where every arrow really is before touching anything
+      var info = allArrows.map(function (el, i) {
+        var r = el.getBoundingClientRect();
+        if (!el._away) {
+          var pr = el.parentNode.getBoundingClientRect();
+          el._home = { parent: el.parentNode, css: el.style.cssText,
+                       off: [r.left - pr.left, r.top - pr.top] };
+        }
+        return { el: el, i: i, x: r.left, y: r.top };
+      });
+      // nearest arrows set off first, the hero ones stream in behind them
+      info.slice().sort(function (a, b) { return b.y - a.y; })
+        .forEach(function (p, k) { p.el._delay = reduced ? 0 : k * 34; });
+      info.forEach(function (p) {
+        var el = p.el; stopWander(el); el._away = true;
+        el._slot = slots[p.i];
+        // far above the screen? start just above the top edge, in the
+        // arrow's own column, so the user sees it really come down
+        var y = p.y < -60 ? -60 - (p.i % 7) * 26 : p.y;
+        el._from = [Math.max(-10, Math.min(window.innerWidth - 70, p.x)), y];
+        el._pos = el._from.slice();
+        overlay.appendChild(el);
+        el.classList.add("flying", "gola-cursor");
+        el.style.left = "0"; el.style.top = "0"; el.style.right = "auto";
+        el.style.bottom = "auto"; el.style.opacity = "1";
+        el.style.transform = "translate3d(" + el._pos[0] + "px," + el._pos[1] + "px,0)";
+      });
+      state = "gola"; phaseT0 = performance.now(); startLoop();
+    }
+    function sendHome() {
+      // nearest sections get their arrows back first, hero last
+      var away = allArrows.filter(function (el) { return el._away; });
+      away.slice().sort(function (a, b) {
+        return (b._home.parent.getBoundingClientRect().top) -
+               (a._home.parent.getBoundingClientRect().top);
+      }).forEach(function (el, k) { el._delay = reduced ? 0 : k * 42; });
+      away.forEach(function (el) { el._from = (el._pos || [0, 0]).slice(); el._returned = false; });
+      state = "returning"; phaseT0 = performance.now(); startLoop();
+    }
+    function startLoop() { if (!looping) { looping = true; requestAnimationFrame(loop); } }
+    function loop(now) {
+      var t = now - phaseT0, gr = gola.getBoundingClientRect();
+      var S = gola.clientWidth || 460, cx = gr.left + S / 2, cy = gr.top + S / 2;
+      var still = false;
+      allArrows.forEach(function (el, i) {
+        if (!el._away) return;
+        still = true;
+        if (state === "gola") {
+          var p = el._slot;
+          var prog = !isNaN(golaFreeze) ? golaFreeze
+            : reduced ? 1 : Math.max(0, Math.min(1, (t - el._delay) / 1450));
+          var e = 1 - Math.pow(1 - prog, 3);
+          var orbit = (reduced || !isNaN(golaFreeze)) ? 0 : Math.max(0, t - 1900) / 1000;
+          var ang = p.a + orbit * p.speed * Math.PI * 2 * .16;
+          var bob = (reduced || prog < 1) ? 0 : Math.sin(now / 700 + i * 1.7) * 3;
+          var fx = cx + Math.cos(ang) * p.r * S - 9, fy = cy + Math.sin(ang) * p.r * S + bob - 9;
+          el._pos = [el._from[0] + (fx - el._from[0]) * e, el._from[1] + (fy - el._from[1]) * e];
+          el.style.transform = "translate3d(" + el._pos[0].toFixed(1) + "px," +
+            el._pos[1].toFixed(1) + "px,0) rotate(" + ((1 - e) * 20).toFixed(1) + "deg)";
+        } else if (state === "returning") {
+          var pr = el._home.parent.getBoundingClientRect();
+          var tx = pr.left + el._home.off[0], ty = pr.top + el._home.off[1];
+          var dist = Math.hypot(tx - el._from[0], ty - el._from[1]);
+          var dur = reduced ? 1 : 1150 + Math.min(1300, dist / 2.6);
+          var rp = Math.max(0, Math.min(1, (t - el._delay) / dur));
+          var re = rp < .5 ? 4 * rp * rp * rp : 1 - Math.pow(-2 * rp + 2, 3) / 2;
+          el._pos = [el._from[0] + (tx - el._from[0]) * re, el._from[1] + (ty - el._from[1]) * re];
+          el.style.transform = "translate3d(" + el._pos[0].toFixed(1) + "px," +
+            el._pos[1].toFixed(1) + "px,0) rotate(" + (Math.sin(rp * Math.PI) * -16).toFixed(1) + "deg)";
+          if (rp >= 1) restore(el);
+        }
+      });
+      if (state === "returning" && !allArrows.some(function (e) { return e._away; })) state = "home";
+      if (state !== "home" && still) requestAnimationFrame(loop); else looping = false;
+    }
+    function check() {
+      var r = gola.getBoundingClientRect(), vh = window.innerHeight;
+      if (state !== "gola" && r.top < vh * .78 && r.bottom > 0) gather();
+      else if (state === "gola" && isNaN(golaFreeze) && r.top > vh * .92) sendHome();
+    }
+    var checkQueued = false;
+    function queueCheck() {
+      if (checkQueued) return; checkQueued = true;
+      requestAnimationFrame(function () { checkQueued = false; check(); });
+    }
+    window.addEventListener("scroll", queueCheck, { passive: true });
+    window.addEventListener("resize", queueCheck);
+    if (!isNaN(golaFreeze)) { /* screenshot hook: test scrolls, then check runs */ }
+    setTimeout(check, 350);
+    window.__cursorStats = function () {
+      var away = allArrows.filter(function (e) { return e._away; }).length;
+      return { state: state, total: allArrows.length, inGolaOrFlying: away,
+               leftAbove: allArrows.length - away,
+               domCursors: document.querySelectorAll(".fcursor").length,
+               inOverlay: overlay.querySelectorAll(".fcursor").length };
+    };
   }
   window.__cursors = document.querySelectorAll(".fcursor").length;
   window.__buildTargets = targets.length;

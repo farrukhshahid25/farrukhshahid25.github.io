@@ -206,3 +206,23 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
   font-style:normal}
 .js h2.huge,.js .huge{transform:none}
 .pinned strong{transform:none}
+
+/* one real arrow system: cards' own arrows fly to the gola and back */
+#cursorOverlay{position:fixed;inset:0;z-index:90;pointer-events:none}
+.fcursor.flying{left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+  margin:0!important;opacity:1!important;will-change:transform}
+
+/* tightened spacing: no big empty gaps under headings */
+.section{padding-top:88px}
+.huge{margin-bottom:28px}
+#experience .huge{margin-bottom:10px}
+#experience .exp-grid{margin-top:0}
+.pinned strong{line-height:.85;margin-top:-.40em;margin-bottom:10px}
+.section-note{margin-bottom:30px}
+@media (max-width:760px){
+  .section{padding-top:62px}
+  .huge{margin-bottom:22px}
+  #experience .huge{margin-bottom:6px}
+}
+.pinned{top:205px}
+@media (max-width:760px){.pinned{position:static}.pinned strong{margin-top:-.18em}}
