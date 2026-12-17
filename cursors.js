@@ -93,7 +93,7 @@
         if (p < 1) requestAnimationFrame(glide); else wander(cur, 12);
       })(performance.now());
     }
-    if (el.classList.contains("featured") && !el._extra) {
+    if (el.classList.contains("vortex-card") && !el._extra) {
       el._extra = true;
       place(el, "Vortex", { left: "38%", bottom: "-12px" }, 14);
     }

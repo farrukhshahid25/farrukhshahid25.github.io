@@ -599,3 +599,25 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
 .featured-visual .vortex-products{width:100%;height:auto;display:block;border:none;border-radius:0}
 @media (max-width:900px){.featured-visual{padding:18px}.featured-visual .browser{width:100%}}
 @media (max-width:560px){.featured-visual{padding:12px;border-radius:16px}}
+
+/* ---------- v18: four projects, one balanced 2 by 2 grid ----------
+   Vortex is no longer one huge card over three small ones. All four
+   have the same shape, same image stage, same rows. Vortex only
+   carries a small red Featured pill and a warmer border. */
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.project-grid .project:nth-child(3){grid-column:auto}
+.project-grid .project{display:flex;flex-direction:column;height:100%}
+.vortex-card{border-color:rgba(241,22,7,.55);
+  background:radial-gradient(70% 60% at 0% 0%,rgba(241,22,7,.13),transparent 60%),linear-gradient(165deg,#1a1211,#0e0c0c)}
+.vortex-card .app-shot img{padding:10px}
+.featured-pill{display:inline-block;margin-left:10px;padding:3px 11px;border-radius:999px;
+  background:var(--red2);color:#fff;font-size:.62rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;vertical-align:2px}
+@media (max-width:1020px){
+  .project-grid{grid-template-columns:1fr 1fr}
+  .project-grid .project:nth-child(3){grid-column:auto}
+}
+@media (max-width:760px){
+  .project-grid{grid-template-columns:1fr}
+  .project-grid .project:nth-child(3){grid-column:auto}
+}
