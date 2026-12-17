@@ -24,21 +24,21 @@
   // Main shape, kept to the right and faint so text stays easy to read
   var shape = new THREE.Mesh(
     new THREE.IcosahedronGeometry(2.5, 1),
-    new THREE.MeshBasicMaterial({ color: 0xff7a1a, wireframe: true, transparent: true, opacity: 0.32 })
+    new THREE.MeshBasicMaterial({ color: 0xff7a1a, wireframe: true, transparent: true, opacity: 0.15 })
   );
-  shape.position.set(0.9, 1.1, -2);
+  shape.position.set(3.1, 1.6, -3.5); // tucked behind the portrait, faint
   scene.add(shape);
 
   var inner = new THREE.Mesh(
     new THREE.IcosahedronGeometry(1.45, 0),
-    new THREE.MeshBasicMaterial({ color: 0xffb37a, wireframe: true, transparent: true, opacity: 0.4 })
+    new THREE.MeshBasicMaterial({ color: 0xffb37a, wireframe: true, transparent: true, opacity: 0.18 })
   );
   inner.position.copy(shape.position);
   scene.add(inner);
 
   var ring = new THREE.Mesh(
     new THREE.TorusGeometry(3.3, 0.012, 8, 120),
-    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.55 })
+    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.28 })
   );
   ring.position.copy(shape.position);
   ring.rotation.x = 1.15;
@@ -66,10 +66,10 @@
     camera.updateProjectionMatrix();
     // On narrow screens the shape moves up and back, away from the text
     var small = w < 700;
-    shape.position.set(small ? 1.4 : 0.9, small ? 3.4 : 1.1, small ? -7.5 : -2);
+    shape.position.set(small ? 1.4 : 3.1, small ? 3.4 : 1.6, small ? -7.5 : -3.5);
     inner.position.copy(shape.position);
     ring.position.copy(shape.position);
-    var scale = small ? 0.55 : 1;
+    var scale = small ? 0.45 : 0.72;
     shape.scale.setScalar(scale);
     inner.scale.setScalar(scale);
     ring.scale.setScalar(scale);

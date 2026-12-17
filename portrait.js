@@ -5,11 +5,12 @@
 // little, and sometimes swap pose. The cards are frosted glass, so
 // when one passes over my face I look blurred behind it.
 //
-// Same outfit the whole way, like the video: blue shirt, cap and
-// dark trousers, photographed in one place. Only the pose changes,
-// hands in pockets, then arms crossed, and a closer crossed shot
-// at the end. One outfit makes it feel like one person travelling
-// through the page instead of a different photo in every section.
+// The hero opens with my coat portrait in a frame, the strongest
+// first impression. This layer stays hidden there. As the hero
+// scrolls away I fade in wearing the blue shirt, and from then on
+// it is the same outfit the whole way, like the video: blue shirt,
+// cap and dark trousers, only the pose changes. One outfit change
+// at the start, then one person travelling through the page.
 //
 // Each stop below is one section: x is where my centre sits across
 // the screen, top and h are in screen heights, and poses are
@@ -31,8 +32,9 @@
   var glow = document.getElementById("portraitGlow");
 
   var desktop = [
-    // hero: hands in pockets, big on the right, heading on the left
-    { id: null,         x: .80, top: .08, h: .97, o: 1, p: [1, 0, 0] },
+    // hero: hidden, the framed coat portrait is the front image.
+    // I fade in arms crossed as the hero scrolls away
+    { id: null,         x: .30, top: .18, h: .86, o: 0, p: [0, 1, 0] },
     // about: arms crossed on the left, bento cards cover my torso
     { id: "about",      x: .12, top: .14, h: .90, o: 1, p: [0, 1, 0] },
     // experience: hands in pockets at the right edge, timeline frosts over me
@@ -54,7 +56,7 @@
   // Tablet: I stand under the hero text, then hug the edges smaller,
   // so I am never behind the words you are reading.
   var tablet = [
-    { id: null,         x: .74, top: .58, h: .58, o: 1, p: [1, 0, 0] },
+    { id: null,         x: .10, top: .20, h: .72, o: 0, p: [0, 1, 0] },
     { id: "about",      x: .10, top: .20, h: .72, o: 1, p: [0, 1, 0] },
     { id: "experience", x: .91, top: .20, h: .72, o: 1, p: [1, 0, 0] },
     { id: "projects",   x: .91, top: .24, h: .68, o: 1, p: [0, 1, 0] },
@@ -68,7 +70,7 @@
   // On a phone I am smaller and hug the edges, but I still travel,
   // and the cards still pass in front of me.
   var mobile = [
-    { id: null,         x: .82, top: .70, h: .53, o: 1, p: [1, 0, 0] },
+    { id: null,         x: .16, top: .15, h: .68, o: 0, p: [0, 1, 0] },
     { id: "about",      x: .16, top: .15, h: .68, o: 1, p: [0, 1, 0] },
     { id: "experience", x: .86, top: .15, h: .68, o: 1, p: [1, 0, 0] },
     { id: "projects",   x: .86, top: .18, h: .64, o: 1, p: [0, 1, 0] },
