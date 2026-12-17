@@ -1,0 +1,129 @@
+/* Premium dark look, inspired by modern agency portfolios.
+   Near black plum background, one warm orange accent, and one
+   italic serif word in every big heading. */
+
+:root{
+  --bg:#100811;
+  --bg-2:#170d1a;
+  --card:#1b1020;
+  --card-2:#22142a;
+  --line:rgba(216,194,255,.16);
+  --ink:#fff8f2;
+  --muted:#c9bcc9;
+  --blue:#ff7a1a;    /* main orange accent */
+  --cyan:#ff9a4d;    /* lighter orange, readable on dark */
+  --violet:#a855f7;
+  --radius:24px;
+}
+body{background:
+  radial-gradient(900px 520px at 90% -5%,rgba(168,85,247,.18),transparent 65%),
+  radial-gradient(800px 500px at -10% 35%,rgba(255,122,26,.10),transparent 65%),
+  var(--bg)}
+.site{background:rgba(16,8,17,.82)}
+.hero{background:
+  radial-gradient(760px 460px at 85% 8%,rgba(168,85,247,.30),transparent 65%),
+  radial-gradient(700px 440px at 5% 95%,rgba(255,122,26,.18),transparent 65%),
+  linear-gradient(180deg,#1a0d20,var(--bg))}
+
+/* Big display type with one elegant italic word */
+h1{font-size:clamp(3.4rem,9vw,6.4rem);letter-spacing:-.035em;line-height:.98}
+.section-head{max-width:52rem}
+.section-head h2{font-size:clamp(2.3rem,5.5vw,3.9rem);letter-spacing:-.03em;line-height:1.04;font-weight:800}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--blue);letter-spacing:0;padding-right:.06em}
+.kicker{color:var(--cyan);text-transform:uppercase}
+.status .dot{background:var(--blue)}
+.btn-primary{color:#1c0d00;background:var(--blue);box-shadow:0 14px 36px rgba(255,122,26,.38)}
+.btn-primary:hover{box-shadow:0 18px 42px rgba(255,122,26,.5)}
+.brand-mark{background:var(--blue);color:#1c0d00}
+.chips li{background:rgba(255,122,26,.10);color:#ffd9bd}
+.card h4,.where,.contact-form label{color:#f0ddff}
+.role{color:#f0ddff}
+.photo-tag{color:#ffd9bd}
+.float-chip{color:var(--cyan)}
+.chip-b{color:#d8b4fe}.chip-c{color:#ffd9bd}
+.marquee-track{color:#b7a3c4}
+.stat strong{background:none;-webkit-text-fill-color:var(--blue);color:var(--blue)}
+.bento-code{background:#140a18}
+.code-line{color:#f0ddff}
+
+/* Soft glow behind the portrait */
+.photo-scene::before{content:"";position:absolute;inset:-12% -18%;z-index:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,122,26,.38),rgba(168,85,247,.22) 48%,transparent 72%);
+  filter:blur(18px)}
+.photo-card{position:relative;z-index:1;border-radius:30px}
+
+/* Large project image cards */
+.featured{display:block;padding:22px;
+  background:radial-gradient(520px 320px at 8% 0%,rgba(255,122,26,.16),transparent 70%),
+  linear-gradient(160deg,#271431,var(--card))}
+.featured-visual{position:static;display:block;min-height:0;margin-bottom:30px}
+.project-shot{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.featured>div:last-child{padding:0 14px 14px}
+.project{padding:18px;overflow:hidden}
+.project h3,.project .muted,.project .chips,.project .code-link{margin-inline:8px}
+.project-no{margin:6px 8px 14px;color:var(--cyan)}
+.project-visual{position:relative;height:168px;border-radius:16px;margin-bottom:20px;overflow:hidden;
+  border:1px solid var(--line);
+  background:radial-gradient(300px 180px at 85% 0%,rgba(168,85,247,.45),transparent 70%),
+  linear-gradient(150deg,#2a1535,#150a1a)}
+.project-visual .window{display:flex;gap:7px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.project-visual .window i{width:10px;height:10px;border-radius:50%;background:#5b4768}
+.project-visual .window i:first-child{background:var(--blue)}
+.receipt{margin:18px auto 0;width:58%;background:#fff8f2;border-radius:8px;padding:14px 16px;
+  display:grid;gap:8px;transform:rotate(-2deg)}
+.receipt span{height:7px;border-radius:4px;background:#d8c9d8}
+.receipt .short{width:62%}.receipt .total{background:var(--blue);width:82%}
+.receipt b{color:#1c0d00;font-size:.78rem;font-family:"JetBrains Mono",monospace}
+.shelf{position:absolute;left:16%;right:16%;bottom:24px;display:flex;gap:8px;align-items:flex-end;
+  border-bottom:5px solid #5b4768;padding-bottom:0}
+.shelf span{flex:1;border-radius:5px 5px 0 0;background:#7c3aed;height:86px}
+.shelf span:nth-child(2){background:var(--blue);height:102px}
+.shelf span:nth-child(3){background:#e9d5ff;height:76px}
+.shelf span:nth-child(4){background:#c026d3;height:94px}
+.shelf span:nth-child(5){background:#ffb37a;height:82px}
+.cross{position:absolute;left:15%;top:58px;width:64px;height:64px;border-radius:18px;background:var(--blue)}
+.cross::before,.cross::after{content:"";position:absolute;background:#fff8f2;border-radius:4px;inset:0;margin:auto}
+.cross::before{width:14px;height:38px}.cross::after{width:38px;height:14px}
+.rows{position:absolute;left:44%;right:10%;top:66px;display:grid;gap:13px}
+.rows span{height:10px;border-radius:5px;background:rgba(216,194,255,.45)}
+.rows span:nth-child(2){width:74%}.rows span:nth-child(3){width:86%;background:rgba(255,154,77,.7)}
+
+/* What I build cards with an orange arrow */
+.build-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.build-card{position:relative;min-height:270px;padding-bottom:100px;transition:transform .25s ease,border-color .25s ease}
+.build-card:hover{transform:translateY(-6px);border-color:rgba(255,122,26,.65)}
+.arrow-circle{position:absolute;left:28px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:var(--blue);color:#1c0d00;text-decoration:none;
+  font-size:1.25rem;font-weight:700;transition:transform .2s ease}
+.arrow-circle:hover{transform:rotate(45deg)}
+
+/* Big centred contact */
+.contact-card{text-align:center;
+  background:radial-gradient(620px 360px at 50% -10%,rgba(255,122,26,.28),transparent 70%),
+  radial-gradient(560px 340px at 90% 110%,rgba(168,85,247,.30),transparent 70%),var(--card)}
+.contact-card .muted{max-width:38rem;margin-inline:auto}
+h2.contact-title{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.035em;line-height:1}
+.contact-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 6px}
+.contact-grid,.contact-form{text-align:left}
+.contact-link:hover{border-color:rgba(255,122,26,.65)}
+.contact-link small{color:var(--cyan)}
+
+/* Multi column footer */
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:34px}
+.footer-grid nav{display:grid;gap:9px;align-content:start}
+.footer-grid h4{margin:0 0 5px;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan)}
+.footer-grid a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .build-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .build-grid{grid-template-columns:1fr}
+  .build-card{min-height:205px}
+  .footer-grid{grid-template-columns:1fr}
+  .featured{padding:14px}
+  .featured>div:last-child{padding:0 8px 10px}
+  .section{padding-top:76px}
+}
