@@ -49,9 +49,17 @@
 
   // hero: a handful floating in the black around him and on the card
   var hero = document.querySelector(".hero");
-  [["Java", { left: "27%", top: "30%" }], ["React", { left: "66%", top: "27%" }],
-   ["API", { left: "63%", top: "84%" }], ["SQL", { left: "30%", top: "90%" }],
-   ["Dev", { left: "74%", top: "15%" }]].forEach(function (p) { place(hero, p[0], p[1], 30); });
+  /* On a phone the coat fills most of the width, so the hero arrows
+     sit in the black and red beside him, never on his face or coat,
+     and they wander less so they cannot drift onto him. */
+  var heroArrows = window.innerWidth <= 760
+    ? [["Java", { left: "5%", top: "196px" }], ["React", { left: "81%", top: "380px" }],
+       ["API", { left: "82%", top: "84%" }], ["SQL", { left: "4%", top: "90%" }],
+       ["Dev", { left: "78%", top: "196px" }]]
+    : [["Java", { left: "27%", top: "30%" }], ["React", { left: "66%", top: "27%" }],
+       ["API", { left: "63%", top: "84%" }], ["SQL", { left: "30%", top: "90%" }],
+       ["Dev", { left: "74%", top: "15%" }]];
+  heroArrows.forEach(function (p) { place(hero, p[0], p[1], window.innerWidth <= 760 ? 8 : 30); });
   place(document.querySelector(".hero-card"), "Build", { right: "-14px", top: "-14px" }, 16);
 
   /* ---------------- the arrows make the boxes ---------------- */
