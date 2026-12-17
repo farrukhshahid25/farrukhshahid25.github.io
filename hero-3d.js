@@ -24,21 +24,21 @@
   // Main shape, kept to the right and faint so text stays easy to read
   var shape = new THREE.Mesh(
     new THREE.IcosahedronGeometry(2.5, 1),
-    new THREE.MeshBasicMaterial({ color: 0x4f7cff, wireframe: true, transparent: true, opacity: 0.32 })
+    new THREE.MeshBasicMaterial({ color: 0xff7a1a, wireframe: true, transparent: true, opacity: 0.32 })
   );
   shape.position.set(0.9, 1.1, -2);
   scene.add(shape);
 
   var inner = new THREE.Mesh(
     new THREE.IcosahedronGeometry(1.45, 0),
-    new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.4 })
+    new THREE.MeshBasicMaterial({ color: 0xffb37a, wireframe: true, transparent: true, opacity: 0.4 })
   );
   inner.position.copy(shape.position);
   scene.add(inner);
 
   var ring = new THREE.Mesh(
     new THREE.TorusGeometry(3.3, 0.012, 8, 120),
-    new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.55 })
+    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.55 })
   );
   ring.position.copy(shape.position);
   ring.rotation.x = 1.15;
@@ -55,7 +55,7 @@
   var pointsGeo = new THREE.BufferGeometry();
   pointsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   var points = new THREE.Points(pointsGeo, new THREE.PointsMaterial({
-    color: 0x9db8ff, size: 0.05, transparent: true, opacity: 0.75
+    color: 0xd8c2ff, size: 0.05, transparent: true, opacity: 0.75
   }));
   scene.add(points);
 
