@@ -34,3 +34,13 @@ scroll reveals and a small canvas particle sphere in the contact section.
 
 - LinkedIn: https://www.linkedin.com/in/farrukhshahid2005
 - Email: farrukhshahid2005@gmail.com
+
+## Adding a project later
+
+Open `index.html`, find the `ADD A FUTURE PROJECT` comment above the
+project grid, and copy one project card block. Change the image (in both
+places, `--shot` and the `img` src), the number, title, description,
+three features, chips and the GitHub link. That is all: the grid stays
+balanced for 5, 6, 7 or 8 projects, a single last project centers itself
+at the same size, the photo fills the card edges with the full screenshot
+shown, and a cursor arrow builds the new box automatically.

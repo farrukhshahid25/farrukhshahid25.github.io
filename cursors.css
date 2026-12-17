@@ -725,3 +725,36 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
   #experience .pinned strong{font-size:88px}
   .big-para{font-size:1.08rem}
 }
+
+/* ---------- v21: project photos edge to edge, grid ready for more ----------
+   The photo area runs to the card edges. The full app is always shown,
+   and the space its shape leaves is filled by a soft blurred copy of
+   the same screenshot, so there is no black gap at any edge. */
+.project-grid .app-shot{position:relative;margin:-22px -24px 16px;border:0;
+  border-bottom:1px solid var(--line);border-radius:18px 18px 0 0;overflow:hidden;background:#111}
+.project-grid .app-shot::before{content:"";position:absolute;inset:24px -40px -40px;
+  background:var(--shot) center/cover no-repeat;
+  filter:blur(18px) brightness(.82) saturate(1.15);transform:scale(1.12)}
+.project-grid .app-bar{position:relative;z-index:2;padding:7px 12px}
+.project-grid .app-shot img{position:relative;z-index:1;height:248px;padding:0;
+  object-fit:contain;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55))}
+.vortex-card .app-shot img{padding:0}
+.project-grid .project{overflow:visible}
+.project-grid .features{margin-top:12px;padding-top:12px;gap:7px}
+.project-grid .chips{margin-top:11px}
+
+/* Future projects: 4 columns under the hood, every project takes 2.
+   5 or 7 projects: the single last one centers at the same size.
+   6 or 8: plain rows. No empty corner, no code change needed. */
+.project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.project-grid>.project{grid-column:span 2}
+.project-grid>.project:last-child:nth-child(odd){grid-column:2/span 2}
+@media (max-width:760px){
+  .project-grid{grid-template-columns:minmax(0,1fr)}
+  .project-grid>.project,.project-grid>.project:last-child:nth-child(odd){grid-column:auto}
+  .project-grid .app-shot{margin:-20px -22px 15px}
+  .project-grid .app-shot img{height:232px}
+}
+.project-grid>.project:nth-child(3){grid-column:span 2}
+.project-grid>.project:last-child:nth-child(odd){grid-column:2/span 2}
+@media (max-width:760px){.project-grid>.project:nth-child(3),.project-grid>.project:last-child:nth-child(odd){grid-column:auto}}
