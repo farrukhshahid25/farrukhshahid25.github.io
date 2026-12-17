@@ -2,8 +2,8 @@
 // The arrows do not just sit on the boxes, they MAKE the boxes: as you
 // scroll down, a coloured cursor grabs the top-left corner and drags
 // the rectangle out to the bottom-right, dimension tag and all, and
-// only then does the card fill in inside it. A whole swarm of them
-// gathers around the contact heading at the end.
+// only then does the card fill in inside it. At the end all the arrows fly down
+// and make the gola (circle) themselves, no red dotted sphere.
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var colours = ["#0acf83", "#ffb800", "#1e8cff", "#00c2d1", "#a259ff",
@@ -135,25 +135,67 @@
     }
   }
 
-  // finale swarm around the contact heading
-  var contact = document.getElementById("contact");
-  var head = contact && contact.querySelector(".huge");
-  if (head) {
+  /* ---------------- finale: saray arrows neechay aker gola banatay hain ----
+     Like the video, the circle at the end is NOT a red dotted sphere.
+     All the colourful cursor arrows fly in from above and the sides
+     and assemble themselves into the gola: outer, middle and inner
+     rings of arrows, then the rings slowly orbit, arrows upright. */
+  var gola = document.getElementById("cursorGola");
+  if (gola) {
+    var golaFreeze = parseFloat(new URLSearchParams(location.search).get("golafreeze"));
+    var small = Math.min(window.innerWidth, 9999) < 760;
+    var rings = small
+      ? [{ n: 14, r: .42, speed:  .028 }, { n: 10, r: .305, speed: -.040 }, { n: 6, r: .155, speed: .055 }]
+      : [{ n: 18, r: .435, speed:  .028 }, { n: 12, r: .320, speed: -.040 }, { n: 7, r: .165, speed: .055 }];
     var labels = ["Java","React","Node","SQL","API","UI","Git","C++","Mongo","Test","Build","Dev",
-                  "Web","DSA","OOP","Code","Data","Ship","Apps","Logic","UCP","Hello","Team","Work"];
-    labels.forEach(function (label, i) {
-      var a = (i / labels.length) * Math.PI * 2;
-      var ring = i % 2 ? 1 : 0.72;
-      var x = 50 + Math.cos(a) * 45 * ring + (Math.random() - .5) * 6;
-      var y = 46 + Math.sin(a) * 78 * ring + (Math.random() - .5) * 10;
-      var c = place(head, label, { left: x.toFixed(1) + "%", top: y.toFixed(1) + "%" }, 26, "swarm-cursor");
-      if (c) c.style.transitionDelay = (i * 45) + "ms";
+                  "Web","DSA","OOP","Code","Data","Ship","Apps","Logic","UCP","Hello","Team","Work",
+                  "Make","Draw","Frame","Box","Logic","Apps","Ship","Code","Dev","API","UI","Java","Git"];
+    var arrows = [], li = 0;
+    rings.forEach(function (ring, ri) {
+      for (var i = 0; i < ring.n; i++, li++) {
+        var c = cursor(labels[li % labels.length], colours[li % colours.length]);
+        c.classList.add("gola-cursor");
+        gola.appendChild(c);
+        // scattered start: mostly high above the gola, a few in from the sides
+        var side = li % 5 === 4;
+        arrows.push({
+          el: c, r: ring.r, speed: ring.speed,
+          a: (i / ring.n) * Math.PI * 2 + ri * .45,
+          delay: ri * 220 + i * 38,
+          sx: side ? (li % 2 ? -1.05 : 1.05) : (Math.sin(li * 12.9898) * .82),
+          sy: side ? -.35 - (li % 3) * .22 : -.95 - ((li * 37) % 70) / 100,
+          phase: li * 1.7
+        });
+      }
     });
-    if ("IntersectionObserver" in window && !reduced) {
-      new IntersectionObserver(function (e, o) {
-        if (e[0].isIntersecting) { contact.classList.add("swarm-in"); o.disconnect(); }
-      }, { threshold: 0.12 }).observe(contact);
-    } else contact.classList.add("swarm-in");
+    var t0 = null;
+    function drawGola(now) {
+      var S = gola.clientWidth || 460, C = S / 2;
+      if (t0 === null) t0 = now;
+      var t = now - t0, orbit = Math.max(0, t - 1500) / 1000;
+      arrows.forEach(function (p) {
+        var prog = !isNaN(golaFreeze) ? golaFreeze
+          : reduced ? 1 : Math.max(0, Math.min(1, (t - p.delay) / 1350));
+        var e = 1 - Math.pow(1 - prog, 3);
+        var ang = p.a + (reduced || !isNaN(golaFreeze) ? 0 : orbit * p.speed * Math.PI * 2 * .16);
+        var bob = (reduced || prog < 1) ? 0 : Math.sin(now / 700 + p.phase) * 3;
+        var fx = C + Math.cos(ang) * p.r * S, fy = C + Math.sin(ang) * p.r * S + bob;
+        var x = (C + p.sx * S) + (fx - (C + p.sx * S)) * e;
+        var y = (C + p.sy * S) + (fy - (C + p.sy * S)) * e;
+        p.el.style.opacity = prog <= 0 ? 0 : Math.min(1, prog * 5);
+        p.el.style.transform = "translate(" + (x - 9).toFixed(1) + "px," + (y - 9).toFixed(1) +
+          "px) rotate(" + ((1 - e) * 24).toFixed(1) + "deg)";
+      });
+      if (isNaN(golaFreeze) && !reduced) requestAnimationFrame(drawGola);
+    }
+    gola._start = function () { if (t0 === null) requestAnimationFrame(drawGola); };
+    if (!isNaN(golaFreeze) || reduced) gola._start();
+    else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en, o) {
+        if (en[0].isIntersecting) { gola._start(); o.disconnect(); }
+      }, { threshold: 0.18 }).observe(gola);
+    } else gola._start();
+    window.__golaArrows = arrows.length;
   }
   window.__cursors = document.querySelectorAll(".fcursor").length;
   window.__buildTargets = targets.length;
