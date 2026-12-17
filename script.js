@@ -14,10 +14,52 @@
     });
   }
 
+  /* Intro like the video: black screen, red FS circle in the middle,
+     ALL the colourful cursor arrows spiralling around it like a galaxy,
+     tech marquee along the bottom. Then the arrows fly out and the
+     hero is revealed. Click anywhere to skip. */
   var loader = document.getElementById("loader");
-  function hideLoader() { if (loader) loader.classList.add("done"); }
-  if (reduced) hideLoader(); else setTimeout(hideLoader, 300);
-  window.addEventListener("load", function () { setTimeout(hideLoader, 650); });
+  function hideLoader() { if (loader) { loader.classList.add("done"); setTimeout(function(){ loader.remove(); }, 600); } }
+  if (!loader || reduced) { hideLoader(); }
+  else {
+    var colours = ["#0acf83","#ffb800","#1e8cff","#00c2d1","#a259ff","#ff5ca8","#ff7a1a","#f11607","#7ac74f","#4d6bff"];
+    var words = ["Java","UI","Git","Test","Node","C++","Mongo","API","React","SQL","Dev","OOP","DSA","Build","Code","Web","Apps","Data","Logic","Ship","Frame","Box","Draw","Make","Learn","Grow","Java","React","Node","SQL","API","Build","Dev","Test","Ship"];
+    var freezeIntro = new URLSearchParams(location.search).has("introfreeze");
+    var arrows = words.map(function (w, i) {
+      var c = colours[i % colours.length];
+      var el = document.createElement("span");
+      el.className = "fcursor intro-cursor"; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<span class="fc-in"><svg viewBox="0 0 20 20"><path d="M3 1.5 L17.5 10.2 L11.2 12 L8.4 18.6 Z" fill="' + c + '" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="fc-pill" style="background:' + c + '">' + w + "</span></span>";
+      loader.appendChild(el);
+      // spiral galaxy: golden-angle spread, elliptical orbits, varied depth
+      var t = i / (words.length - 1);
+      return { el: el, a: i * 2.39996, r: 0.16 + 0.84 * Math.pow(t, 0.8),
+               speed: 1.5 - t * 0.85, size: 0.95 + (i % 5) * 0.16, wob: i * 1.7 };
+    });
+    window.__introArrows = arrows.length;
+    var start = performance.now(), dispersing = false, disperseAt = 0, finished = false;
+    function disperse() { if (dispersing || freezeIntro) return; dispersing = true; disperseAt = performance.now(); loader.classList.add("dispersing"); setTimeout(hideLoader, 520); }
+    loader.addEventListener("click", disperse);
+    setTimeout(disperse, 1850);
+    (function frame(now) {
+      if (finished) return;
+      var t = (now - start) / 1000;
+      var base = Math.min(window.innerWidth, window.innerHeight * 1.35);
+      var out = dispersing ? Math.min(1, (now - disperseAt) / 520) : 0;
+      arrows.forEach(function (p) {
+        var a = p.a + t * p.speed;
+        var grow = Math.min(1, t / 0.55); grow = 1 - Math.pow(1 - grow, 3);
+        var r = p.r * base * 0.46 * grow * (1 + out * out * 2.6);
+        var x = Math.cos(a) * r, y = Math.sin(a) * r * 0.58 + Math.sin(t * 2 + p.wob) * 6;
+        var depth = 0.65 + 0.35 * Math.sin(a); // front of the galaxy looks bigger
+        p.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + (p.size * depth).toFixed(2) + ")";
+        p.el.style.opacity = ((0.45 + 0.55 * depth) * (1 - out)).toFixed(2);
+        p.el.style.zIndex = Math.sin(a) > 0 ? 8 : 4;
+      });
+      if (out >= 1) { finished = true; return; }
+      requestAnimationFrame(frame);
+    })(start);
+  }
 
   // Gentle parallax as the hero scrolls away (desktop only)
   var photo = document.getElementById("heroPhoto");

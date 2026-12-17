@@ -24,7 +24,14 @@
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
-<div id="loader" aria-hidden="true"><span>FS</span></div>
+<div id="loader" aria-hidden="true">
+  <div class="intro-glow"></div>
+  <div class="intro-circle"><span>FS</span></div>
+  <div class="intro-marquee"><div class="marquee-track">
+    <span>JAVA</span><i>•</i><span>C++</span><i>•</i><span>NODE.JS</span><i>•</i><span>REACT</span><i>•</i><span>MONGODB</span><i>•</i><span>SQL</span><i>•</i><span>EXPRESS</span><i>•</i><span>TAILWIND</span><i>•</i><span>DSA</span><i>•</i><span>OOP</span><i>•</i>
+    <span>JAVA</span><i>•</i><span>C++</span><i>•</i><span>NODE.JS</span><i>•</i><span>REACT</span><i>•</i><span>MONGODB</span><i>•</i><span>SQL</span><i>•</i><span>EXPRESS</span><i>•</i><span>TAILWIND</span><i>•</i><span>DSA</span><i>•</i><span>OOP</span><i>•</i>
+  </div></div>
+</div>
 
 <header class="site">
   <nav class="nav wrap" aria-label="Portfolio sections">
@@ -105,7 +112,13 @@
     <p class="muted section-note reveal">My full stack store comes first, then the Java builds from my coursework and practice. Everything is open on GitHub.</p>
 
     <article class="card featured reveal">
-      <div class="featured-visual"><img src="vortex-home.svg" alt="Vortex online electronics store home page" width="1000" height="399" loading="lazy" decoding="async" /></div>
+      <div class="featured-visual">
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Vortex · Online Electronics Store</span></div>
+          <img class="vortex-main" src="vortex-cover.svg" alt="Vortex online electronics store home page, Power Your Everyday" width="1200" height="462" loading="lazy" decoding="async" />
+        </div>
+        <img class="vortex-shop" src="vortex-shop.svg" alt="Vortex shop page with electronics products and prices" width="1200" height="514" loading="lazy" decoding="async" />
+      </div>
       <div>
         <p class="mono kicker">Featured, full stack web app</p>
         <h3 class="project-title">Vortex Electronic Store</h3>
@@ -148,7 +161,11 @@
       <div class="pinned reveal">
         <strong>4</strong>
         <p>Months of backend internship, completed at FlyRank AI in 2026.</p>
-        <p class="muted small">Now back to studies at UCP, building every semester.</p>
+        <ul class="exp-glance">
+          <li><span>Work</span><b>Backend services and APIs</b></li>
+          <li><span>Where</span><b>FlyRank AI, remote</b></li>
+          <li><span>Now</span><b>6th semester at UCP, building every semester</b></li>
+        </ul>
       </div>
       <div class="timeline">
         <article class="card reveal">
@@ -195,8 +212,8 @@
       <span class="mindset-ghost" aria-hidden="true">BUILD</span>
       <div class="mindset-inner wrap">
         <p class="mindset-label mono">The mindset</p>
-        <p class="mindset-small">Still a student.</p>
-        <h2 class="mindset-big">Already building<br />like a <span>developer.</span></h2>
+        <p class="mindset-small">Not perfect.</p>
+        <h2 class="mindset-big">Still learning.<br /><span>Still building.</span></h2>
         <div class="mindset-foot">
           <p>Real projects, tested code, and something new learned with every build. Not waiting for a degree to start acting like an engineer.</p>
           <ul class="mindset-proof">
