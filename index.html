@@ -25,11 +25,21 @@
 <link rel="stylesheet" href="animations.css" />
 <link rel="stylesheet" href="sections.css" />
 <link rel="stylesheet" href="premium.css" />
+<link rel="stylesheet" href="portrait.css" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
 <div id="progress" aria-hidden="true"></div>
 <div id="spotlight" aria-hidden="true"></div>
+
+<!-- Me, on a fixed layer behind the page. I travel while you scroll
+     and the frosted cards pass in front of me. See portrait.js -->
+<div id="portraitLayer" aria-hidden="true">
+  <div id="portraitGlow"></div>
+  <img class="pose" id="poseNavy" src="farrukh-navy.svg" alt="" />
+  <img class="pose" id="poseWhite" src="farrukh-white.svg" alt="" />
+  <img class="pose" id="poseHeadphones" src="farrukh-headphones.svg" alt="" />
+</div>
 
 <header class="site">
   <nav class="nav wrap" aria-label="Portfolio sections">
@@ -70,15 +80,6 @@
         </ul>
       </div>
 
-      <div class="photo-scene">
-        <div class="photo-card tilt" data-tilt="7">
-          <img src="profile.jpg" alt="Farrukh Shahid" width="450" height="600" />
-          <div class="photo-tag mono">farrukhshahid25</div>
-        </div>
-        <div class="float-chip chip-a mono" aria-hidden="true">Node.js</div>
-        <div class="float-chip chip-b mono" aria-hidden="true">Java</div>
-        <div class="float-chip chip-c mono" aria-hidden="true">React</div>
-      </div>
     </div>
   </section>
 
@@ -330,7 +331,7 @@
   </section>
 </main>
 
-<footer class="wrap footer-grid">
+<footer class="wrap footer-grid" id="siteFooter">
   <div><p><strong>Farrukh Shahid</strong></p><p class="muted">Software developer and UCP student in Lahore, building full stack web apps and Java applications.</p></div>
   <nav aria-label="Footer sections"><h4>Sections</h4><a href="#about">About</a><a href="#projects">Projects</a><a href="#build">What I build</a><a href="#skills">Skills</a></nav>
   <nav aria-label="Connect"><h4>Connect</h4><a href="https://github.com/farrukhshahid25" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/farrukhshahid2005" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:farrukhshahid2005@gmail.com">Email</a></nav>
@@ -341,6 +342,7 @@
 <script src="hero-3d.js"></script>
 <script src="script.js"></script>
 <script src="interactions.js"></script>
+<script src="portrait.js"></script>
 <a class="to-top" href="#top" id="toTop" aria-label="Back to top">Top</a>
 </body>
 </html>
