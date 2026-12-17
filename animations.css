@@ -1,0 +1,44 @@
+/* Moving parts: reveal on scroll, floating chips, orbit, marquee.
+   If JavaScript is off, nothing is hidden. */
+
+.js .reveal{opacity:0;transform:translateY(28px) rotateX(4deg);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+.tilt{transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.tilt:hover{box-shadow:0 26px 60px rgba(0,0,0,.5)}
+
+.caret{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.status .dot{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(52,211,153,.14)}}
+
+.float-chip{animation:floaty 5.5s ease-in-out infinite}
+.chip-b{animation-delay:-1.8s}
+.chip-c{animation-delay:-3.4s}
+@keyframes floaty{50%{transform:translateY(-11px)}}
+
+.photo-scene{animation:rise 1s cubic-bezier(.22,.61,.36,1) both .15s}
+.hero-copy{animation:rise 1s cubic-bezier(.22,.61,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+
+.marquee-track{animation:scroll-x 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+
+/* Vortex orbit visual */
+.orbit{animation:spin 16s linear infinite}
+.orbit-core{animation:spin-back 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin-back{to{transform:rotate(-360deg)}}
+
+.skill-list li{transition:padding-left .2s ease,color .2s ease}
+.skill-list li:hover{padding-left:8px;color:var(--cyan)}
+
+/* Respect people who turn motion off */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
