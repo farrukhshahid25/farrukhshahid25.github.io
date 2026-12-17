@@ -93,16 +93,21 @@
     <p class="big-para reveal">I am a software engineering student at UCP, currently in my 6th semester, focused on backend development. I completed a four month Backend AI Engineer internship at FlyRank AI, and alongside my studies I build full stack web projects and Java applications where the logic has to be <em>provably right.</em></p>
 
     <div class="about-grid">
-      <article class="card reveal">
-        <p class="mono kicker">Education</p>
-        <h3>University of Central Punjab (UCP)</h3>
-        <p class="muted">Bachelor's, Software Engineering. Oct 2023 to Oct 2027, 6th semester, in progress.</p>
-        <ul class="chips"><li>Data Structures and Algorithms</li><li>OOP</li><li>Database Systems</li><li>Operating Systems</li><li>Computer Communication and Networks (CCN)</li></ul>
-        <p class="muted">Activities: coding competitions, tech workshops and badminton.</p>
+      <article class="card education reveal">
+        <div class="edu-main">
+          <p class="mono kicker">Education</p>
+          <h3>University of Central Punjab (UCP)</h3>
+          <p class="muted">Bachelor's, Software Engineering. Oct 2023 to Oct 2027, 6th semester, in progress.</p>
+          <p class="muted edu-acts"><strong class="ink">Activities:</strong> coding competitions, tech workshops and badminton.</p>
+        </div>
+        <div class="edu-courses">
+          <p class="mono kicker">Coursework</p>
+          <ul class="chips"><li>Data Structures and Algorithms</li><li>OOP</li><li>Database Systems</li><li>Operating Systems</li><li>Computer Communication and Networks (CCN)</li></ul>
+        </div>
       </article>
-      <article class="card reveal"><p class="mono step">01</p><h3>Understand first</h3><p class="muted">I break the problem down, plan the data and the classes, and only then start coding.</p></article>
-      <article class="card reveal"><p class="mono step">02</p><h3>Build in small parts</h3><p class="muted">Backend, database and screens in clear modules, with commits that show the work step by step.</p></article>
-      <article class="card reveal"><p class="mono step">03</p><h3>Test and document</h3><p class="muted">JUnit tests where the logic matters, careful exception handling, and a README someone else can follow.</p></article>
+      <article class="card principle reveal"><p class="mono step">01</p><h3>Understand first</h3><p class="muted">I break the problem down, plan the data and the classes, and only then start coding.</p><p class="card-foot mono">Plan · Data · Classes</p></article>
+      <article class="card principle reveal"><p class="mono step">02</p><h3>Build in small parts</h3><p class="muted">Backend, database and screens in clear modules, with commits that show the work step by step.</p><p class="card-foot mono">Modules · APIs · Commits</p></article>
+      <article class="card principle reveal"><p class="mono step">03</p><h3>Test and document</h3><p class="muted">JUnit tests where the logic matters, careful exception handling, and a README someone else can follow.</p><p class="card-foot mono">JUnit · Exceptions · README</p></article>
     </div>
   </section>
 
@@ -124,31 +129,34 @@
         <h3 class="project-title">Vortex Electronic Store</h3>
         <p class="muted">An online electronics store built together with <strong class="ink">Muhammad Affan Ul Abidin</strong>. We both worked on the frontend and the backend, from the product pages and cart to the APIs and the database. It was our AWP project at UCP, and the clean code is public on GitHub.</p>
         <ul class="chips"><li class="chip-red">Full stack</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
-        <div class="case-grid">
+        <a class="btn btn-red btn-small" href="https://github.com/farrukhshahid25/Vortex-Electronic-Store" target="_blank" rel="noopener">View code on GitHub</a>
+      </div>
+      <div class="case-grid">
           <div><h4>The idea</h4><p class="muted">A complete online store for electronics, not just a landing page. Products, cart and checkout flow on the front, real APIs and a database behind it.</p></div>
           <div><h4>What I learned</h4><p class="muted">How a frontend and an API actually fit together, keeping secrets out of public code, and shipping as a team instead of alone.</p></div>
         </div>
-        <a class="btn btn-red btn-small" href="https://github.com/farrukhshahid25/Vortex-Electronic-Store" target="_blank" rel="noopener">View code on GitHub</a>
-      </div>
     </article>
 
     <div class="project-grid">
       <article class="card project reveal">
         <p class="mono kicker">P.02, Java desktop app</p><h3>Dost Bill Splitter</h3>
-        <p class="muted">Split fair, stay friends. Divides restaurant bills equally, or itemized per person with 16% GST and tip worked out from exactly what each person ordered, then makes a digital receipt you can copy into your WhatsApp group.</p>
+        <p class="muted">Split fair, stay friends. Divides restaurant bills equally, or itemized per person, with the maths worked out from exactly what each person ordered.</p>
+        <ul class="features"><li>Equal and itemized splitting</li><li>16% GST and tip, per person</li><li>Digital receipt to copy into WhatsApp</li></ul>
         <ul class="chips"><li class="chip-red">26 JUnit tests</li><li>Java Swing</li><li>OOP</li><li>JUnit 5</li></ul>
         <a class="code-link mono" href="https://github.com/farrukhshahid25/Dost-Bill-Spliter" target="_blank" rel="noopener">View on GitHub ↗</a>
       </article>
       <article class="card project reveal">
         <p class="mono kicker">P.03, Java desktop app</p><h3>Library Book Issue System</h3>
-        <p class="muted">A Java Swing desktop application to issue and manage library books, built to practise Core Java and OOP, with student records, book categories and issue and return tracking.</p>
-        <ul class="chips"><li>Java</li><li>Java Swing</li><li>OOP</li></ul>
+        <p class="muted">A Java Swing desktop application to issue and manage library books, built to practise Core Java and object oriented design.</p>
+        <ul class="features"><li>Student records</li><li>Book categories</li><li>Issue and return tracking</li></ul>
+        <ul class="chips"><li>Java</li><li>Core Java</li><li>Java Swing</li><li>OOP</li></ul>
         <a class="code-link mono" href="https://github.com/farrukhshahid25/LibraryBookIssueSystem" target="_blank" rel="noopener">View on GitHub ↗</a>
       </article>
       <article class="card project reveal">
         <p class="mono kicker">P.04, Java desktop app</p><h3>Hospital Management System</h3>
-        <p class="muted">A Java hospital management system project for organising hospital records and day to day management tasks.</p>
-        <ul class="chips"><li>Java</li><li>OOP</li><li>Desktop app</li></ul>
+        <p class="muted">A Java desktop project for organising hospital records and the day to day tasks of running a hospital, built with object oriented design.</p>
+        <ul class="features"><li>Hospital records in one place</li><li>Day to day management tasks</li><li>Core Java and OOP practice</li></ul>
+        <ul class="chips"><li>Java</li><li>Core Java</li><li>OOP</li><li>Desktop app</li></ul>
         <a class="code-link mono" href="https://github.com/farrukhshahid25/Hospital-Management-System" target="_blank" rel="noopener">View on GitHub ↗</a>
       </article>
     </div>
@@ -179,7 +187,8 @@
           <p class="mono when">Oct 2023 to Oct 2027, in progress</p>
           <h3>BS Software Engineering</h3>
           <p class="where">University of Central Punjab (UCP), Lahore</p>
-          <p class="muted">6th semester. Coursework includes Data Structures and Algorithms, Database Systems, Operating Systems and Computer Communication and Networks (CCN).</p>
+          <p class="muted">6th semester, studying software engineering while building projects every semester.</p>
+          <ul class="chips"><li>Data Structures and Algorithms</li><li>Database Systems</li><li>Operating Systems</li><li>CCN</li></ul>
         </article>
         <article class="card reveal">
           <p class="mono when">Aug 2023 to Nov 2023, full-time</p>
@@ -196,11 +205,11 @@
     <p class="mono label reveal">04. Toolkit</p>
     <h2 class="huge reveal">The Toolkit</h2>
     <div class="stack-grid">
-      <div class="card reveal"><h3>Languages</h3><ul class="chips"><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>SQL</li></ul></div>
-      <div class="card reveal"><h3>Frontend</h3><ul class="chips"><li>React.js</li><li>Vite</li><li>Tailwind</li><li>CSS</li><li>Java Swing</li></ul></div>
-      <div class="card reveal"><h3>Backend &amp; APIs</h3><ul class="chips"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Security basics</li></ul></div>
-      <div class="card reveal"><h3>Database &amp; Tools</h3><ul class="chips"><li>MongoDB</li><li>SQL and DBMS</li><li>Git and GitHub</li><li>JUnit 5</li></ul></div>
-      <div class="card reveal"><h3>Foundations</h3><ul class="chips"><li>Data Structures</li><li>Algorithms</li><li>OOP</li><li>Operating Systems</li><li>Technical Documentation</li></ul></div>
+      <div class="card reveal"><h3>Languages</h3><p class="muted tool-line">Java first, with C++ and C for the fundamentals.</p><ul class="chips"><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>SQL</li></ul></div>
+      <div class="card reveal"><h3>Frontend</h3><p class="muted tool-line">Interfaces for web apps and desktop screens.</p><ul class="chips"><li>React.js</li><li>Vite</li><li>Tailwind</li><li>CSS</li><li>Java Swing</li></ul></div>
+      <div class="card reveal"><h3>Backend &amp; APIs</h3><p class="muted tool-line">The part I enjoy most: services and APIs.</p><ul class="chips"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Server-side logic</li><li>Security basics</li></ul></div>
+      <div class="card reveal"><h3>Database &amp; Tools</h3><p class="muted tool-line">Storing data properly, and the tools around it.</p><ul class="chips"><li>MongoDB</li><li>SQL</li><li>Database Systems</li><li>DBMS</li><li>Git</li><li>GitHub</li><li>JUnit 5</li></ul></div>
+      <div class="card reveal"><h3>Foundations</h3><p class="muted tool-line">The computer science under every project.</p><ul class="chips"><li>Data Structures</li><li>Algorithms</li><li>OOP</li><li>Operating Systems</li><li>Technical Documentation</li></ul></div>
     </div>
   </section>
 
