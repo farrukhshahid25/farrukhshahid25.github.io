@@ -621,3 +621,25 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
   .project-grid{grid-template-columns:1fr}
   .project-grid .project:nth-child(3){grid-column:auto}
 }
+
+/* ---------- v19: projects are 2 by 2 at every desktop width ----------
+   The old three column rule is gone from sections.css too, so a cached
+   stylesheet can never turn four projects into 3 plus 1 with a gap. */
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.project-grid>.project{grid-column:auto;min-width:0}
+@media (max-width:760px){.project-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* v19: square type project boxes, not long towers */
+.project-grid .project{padding:22px 24px 20px}
+.project-grid .app-shot{margin:0 0 14px}
+.project-grid .app-shot img{height:202px;padding:10px}
+.project-grid .app-bar{padding:7px 11px}
+.project-grid .kicker{margin:0 0 6px}
+.project-grid .project h3{margin:0 0 7px;font-size:1.18rem}
+.project-grid .project .muted{font-size:.94rem;line-height:1.5}
+.project-grid .features{margin:15px 0 0;padding:14px 0 0;gap:8px}
+.project-grid .features li{font-size:.9rem;line-height:1.4}
+.project-grid .chips{margin:13px 0 0;gap:7px}
+.project-grid .chips li{padding:4px 11px;font-size:.8rem}
+.project-grid .code-link{padding-top:13px}
+@media (max-width:760px){.project-grid .app-shot img{height:205px}}

@@ -183,16 +183,17 @@
               io.unobserve(e.target); buildOne(e.target, 0); // jumped past it
             }
           });
-      }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+      }, { threshold: 0.01, rootMargin: "0px 0px 8% 0px" });
       targets.forEach(function (el) { io.observe(el); });
-      // safety net: nothing may stay hidden above the viewport
+      // safety net: nothing in or above the viewport may stay hidden
       var sweeping = false;
       window.addEventListener("scroll", function () {
         if (sweeping) return; sweeping = true;
         requestAnimationFrame(function () {
           sweeping = false;
           targets.forEach(function (el) {
-            if (!el._built && el.getBoundingClientRect().bottom < 0) {
+            var r = el.getBoundingClientRect();
+            if (!el._built && r.top < window.innerHeight) {
               io.unobserve(el); buildOne(el, 0);
             }
           });
