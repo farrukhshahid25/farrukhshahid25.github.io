@@ -1,101 +1,82 @@
-// Small interactive effects: typing line, scroll reveal, 3D tilt cards,
-// reading progress, marquee loop and the phone menu.
-
+// Loader, hero letters, scroll reveal, menu, contact form.
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Typing line in the hero
-  var typed = document.getElementById("typed");
-  var roles = [
-    "Software Developer",
-    "Backend Developer",
-    "Java and Node.js Developer",
-    "BS Software Engineering Student"
-  ];
-  if (typed && !reduced) {
-    var role = 0, letter = roles[0].length, deleting = false;
-    (function type() {
-      var word = roles[role];
-      typed.textContent = word.slice(0, letter);
-      var wait = deleting ? 34 : 68;
-      if (!deleting && letter === word.length) { wait = 1800; deleting = true; }
-      else if (deleting && letter === 0) {
-        deleting = false;
-        role = (role + 1) % roles.length;
-        wait = 320;
-      } else {
-        letter += deleting ? -1 : 1;
-      }
-      setTimeout(type, wait);
-    })();
-  }
-
-  // Reveal sections as they come into view, once
-  var revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry, i) {
-        if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = (i % 3) * 80 + "ms";
-          entry.target.classList.add("in");
-          // clear the stagger delay after the reveal, or tilt feels laggy
-          setTimeout(function () { entry.target.style.transitionDelay = ""; }, 900);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
-    revealItems.forEach(function (el) { io.observe(el); });
-  } else {
-    revealItems.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  // 3D tilt on the photo and project cards. Mouse only,
-  // so phones never get a stuck or overlapping card.
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
-    document.querySelectorAll(".tilt").forEach(function (card) {
-      var max = parseFloat(card.getAttribute("data-tilt")) || 6;
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform =
-          "perspective(1100px) rotateY(" + (x * max) + "deg) rotateX(" + (-y * max) + "deg) translateY(-4px)";
-      });
-      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+  // Split PORTFOLIO into letters so they rise one by one
+  var word = document.getElementById("heroWord");
+  if (word) {
+    var text = word.textContent;
+    word.textContent = "";
+    text.split("").forEach(function (c, i) {
+      var s = document.createElement("span");
+      s.className = "ch"; s.style.setProperty("--i", i); s.textContent = c;
+      word.appendChild(s);
     });
   }
 
-  // Duplicate the marquee once so the loop has no jump
-  var track = document.getElementById("marqueeTrack");
-  if (track) track.innerHTML += track.innerHTML;
+  var loader = document.getElementById("loader");
+  function hideLoader() { if (loader) loader.classList.add("done"); }
+  if (reduced) hideLoader(); else setTimeout(hideLoader, 550);
+  window.addEventListener("load", function () { setTimeout(hideLoader, 650); });
 
-  // Reading progress bar
-  var bar = document.getElementById("progress");
-  function progress() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  // Gentle parallax as the hero scrolls away (desktop only)
+  var photo = document.getElementById("heroPhoto");
+  if (photo && !reduced && window.innerWidth > 760) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var y = Math.min(window.scrollY, 700);
+        photo.style.translate = "0 " + (y * 0.12) + "px";
+      });
+    }, { passive: true });
   }
-  window.addEventListener("scroll", progress, { passive: true });
-  progress();
+
+  // Reveal sections as they arrive
+  var items = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e, i) {
+        if (e.isIntersecting) {
+          e.target.style.transitionDelay = (i % 4) * 70 + "ms";
+          e.target.classList.add("in"); io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }
 
   // Phone menu
-  var btn = document.getElementById("menuBtn");
-  var links = document.getElementById("navLinks");
+  var btn = document.getElementById("menuBtn"), links = document.getElementById("navLinks");
   if (btn && links) {
+    function close() { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
     btn.addEventListener("click", function () {
       var open = links.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    function closeMenu() {
-      links.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    }
-    links.addEventListener("click", closeMenu);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeMenu();
-    });
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 640) closeMenu();
-    });
+    links.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 760) close(); });
   }
+
+  // Contact form prepares a plain email, no backend
+  var form = document.getElementById("contactForm"), note = document.getElementById("formNote");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    var subject = encodeURIComponent(d.get("subject") || "Hello");
+    var body = encodeURIComponent((d.get("message") || "") + "\n\nFrom: " + (d.get("name") || ""));
+    window.location.href = "mailto:farrukhshahid2005@gmail.com?subject=" + subject + "&body=" + body;
+  });
+  var copy = document.getElementById("copyEmail");
+  if (copy) copy.addEventListener("click", function () {
+    var email = "farrukhshahid2005@gmail.com";
+    function ok() { if (note) note.textContent = "Email copied: " + email; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(ok, function () { if (note) note.textContent = email; });
+    } else if (note) note.textContent = email;
+  });
 })();
