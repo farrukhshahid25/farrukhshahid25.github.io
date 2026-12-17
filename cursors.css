@@ -64,11 +64,9 @@ h2.huge{position:relative}
 .marquee-track span:nth-of-type(5n){color:#4db2ff}
 
 /* scroll reveal: up from below with a slight 3D lean, staggered in JS */
-.js .reveal{opacity:0;transform:perspective(950px) rotateX(10deg) translateY(46px);
+.js .reveal{opacity:0;transform:translateY(34px);
   transition:opacity .75s ease,transform .9s cubic-bezier(.16,1,.3,1)}
 .js .reveal.in{opacity:1;transform:none}
-.js .huge.reveal{transform:perspective(950px) rotateX(34deg) translateY(56px);transform-origin:50% 100%}
-.js .huge.reveal.in{transform:none}
 .pinned strong{transform:perspective(800px) rotateY(var(--lean,0deg));transform-origin:20% 50%}
 
 @media (max-width:1020px){
@@ -168,3 +166,43 @@ h2.huge{position:relative}
   .gola-cursor svg{width:16px;height:16px}
   .gola-cursor .fc-pill{font-size:9px;padding:2.5px 6.5px}
 }
+
+/* ---------- heading overlap + smooth boxes fix ----------
+   Headings are built by the arrows, so they must never keep a leftover
+   3D reveal rotation pushing them over the text below. */
+.js h2.huge.build-target,.js .huge.build-target{transform:none;opacity:1;transition:none}
+.huge{line-height:1.02;margin:0 0 38px;padding:.03em 0 .07em}
+.section-note{margin:4px 0 42px}
+.big-para{margin-top:4px}
+.section{scroll-margin-top:72px}
+.pinned strong{line-height:.94;margin-bottom:18px}
+.watermark{line-height:1.08;padding-bottom:.05em}
+/* marquee loop exact: spacing inside items, not flex gap */
+.marquee-track{gap:0}
+.marquee-track span,.marquee-track i{padding-right:26px}
+/* smoother, more finished drawn box: lighter paint, matching radius,
+   a panel fill that fades in under the cursor so the card never pops */
+.build-box{border-width:1.5px;border-radius:16px;will-change:width,height,opacity;
+  background:color-mix(in srgb,var(--bc) 6%,transparent);
+  box-shadow:0 0 18px color-mix(in srgb,var(--bc) 30%,transparent)}
+h2.huge .build-box,.big-para .build-box{border-radius:14px}
+.build-box .bb-fill{position:absolute;inset:0;border-radius:inherit;opacity:0;
+  background:linear-gradient(165deg,#191312,#100d0d 60%,#0d0c0c)}
+h2.huge .bb-fill,.big-para .bb-fill,.pinned .bb-fill{background:linear-gradient(165deg,#100d0d,#0a0909)}
+.build-box .bb-h{width:8px;height:8px;border-width:1.5px;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.build-box.done{transition:opacity .65s ease}
+.builder-cursor{will-change:transform,opacity}
+.build-target > *:not(.build-box):not(.fcursor){
+  transition:opacity .65s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.build-done > *:nth-child(2){transition-delay:45ms}
+.build-done > *:nth-child(3){transition-delay:90ms}
+.build-done > *:nth-child(4){transition-delay:135ms}
+.build-done > *:nth-child(5){transition-delay:180ms}
+.build-done > *:nth-child(6){transition-delay:220ms}
+.card{box-shadow:0 16px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* Sab sidha: no slanted headings anywhere, no auto lean on cards */
+h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.watermark{
+  font-style:normal}
+.js h2.huge,.js .huge{transform:none}
+.pinned strong{transform:none}

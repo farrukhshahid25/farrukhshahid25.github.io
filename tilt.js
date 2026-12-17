@@ -6,6 +6,7 @@
   document.querySelectorAll(".card").forEach(function (card) {
     var max = card.classList.contains("featured") ? 5 : 10;
     card.addEventListener("pointermove", function (e) {
+      if (card.classList.contains("build-pending") || card.classList.contains("building")) return;
       var r = card.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       card.style.transitionDelay = "0ms";
@@ -23,34 +24,6 @@
     });
   });
 
-  // Touch phones have no hover, so the cards lean gently as they pass the middle
-  if (window.matchMedia("(hover: none)").matches) {
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".project, .featured, .stack-grid .card"));
-    var ticking = false;
-    function lean() {
-      ticking = false;
-      var mid = window.innerHeight / 2;
-      cards.forEach(function (c) {
-        var r = c.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        var d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - mid) / window.innerHeight));
-        c.style.transitionDelay = "0ms";
-        c.style.transform = "perspective(950px) rotateX(" + (d * 4) + "deg)";
-      });
-    }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(lean); }
-    }, { passive: true });
-    lean();
-  }
-
-  // The pinned 4 turns as the timeline scrolls past it
-  var pinned = document.querySelector(".pinned strong");
-  if (pinned) {
-    window.addEventListener("scroll", function () {
-      var r = pinned.getBoundingClientRect();
-      var d = Math.max(-1, Math.min(1, (r.top - window.innerHeight * 0.3) / window.innerHeight));
-      pinned.style.setProperty("--lean", (d * 26) + "deg");
-    }, { passive: true });
-  }
+  // No auto lean on scroll: cards and the big number stay straight.
+  // The only tilt left is under your own mouse on hover.
 })();

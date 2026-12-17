@@ -58,45 +58,82 @@
   var restCorners = ["tr", "tl", "br", "top"];
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
+  function finish(el, instant) {
+    var box = el._box, cur = el._cur;
+    var W = el.offsetWidth, H = el.offsetHeight;
+    el.classList.add("build-done");
+    el.classList.remove("build-pending", "building");
+    if (box) {
+      if (instant) box.remove();
+      else { box.classList.add("done"); setTimeout(function () { box.remove(); }, 700); }
+    }
+    el._box = null;
+    var rest = { tr: [W - 12, -14], tl: [-10, -14], br: [W * .88, H - 8],
+                 top: [W * .42, -15] }[el._rest];
+    cur.classList.add("on");
+    if (instant) {
+      cur.style.transform = "translate3d(" + rest[0] + "px," + rest[1] + "px,0)";
+      wander(cur, 12);
+    } else {
+      // glide the arrow to its resting corner on the same rAF clock,
+      // no CSS transition fighting the drag, so there is no jump
+      var from = el._last || [W, H], t0 = null;
+      (function glide(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3);
+        cur.style.transform = "translate3d(" +
+          (from[0] + (rest[0] - from[0]) * e).toFixed(2) + "px," +
+          (from[1] + (rest[1] - from[1]) * e).toFixed(2) + "px,0)";
+        if (p < 1) requestAnimationFrame(glide); else wander(cur, 12);
+      })(performance.now());
+    }
+    if (el.classList.contains("featured") && !el._extra) {
+      el._extra = true;
+      place(el, "Vortex", { left: "38%", bottom: "-12px" }, 14);
+    }
+  }
+
   function buildOne(el, delay) {
     var box = el._box, cur = el._cur, dim = el._dim;
     if (!box || el._built) return;
     el._built = true;
-    var W = el.offsetWidth, H = el.offsetHeight;
-    var ARRIVE = 200, DRAG = 1000, start = null;
+    // already scrolled past (fast scroll, anchor jump): never leave it hidden
+    if (isNaN(freeze) && el.getBoundingClientRect().bottom < 0) { finish(el, true); return; }
+    el.classList.add("building");
+    var W = el.offsetWidth, H = el.offsetHeight, fill = el._fill;
+    var ARRIVE = 300, DRAG = 950, start = null, lastDim = "";
     function frame(now) {
-      if (start === null) start = now + delay;
+      if (start === null) start = now + (delay || 0);
       var t = now - start;
       if (t < 0) { requestAnimationFrame(frame); return; }
+      // user raced past it mid-build: complete cleanly, no half box left behind
+      if (isNaN(freeze) && el.getBoundingClientRect().bottom < -80) { finish(el, true); return; }
       cur.classList.add("on");
       if (t < ARRIVE && isNaN(freeze)) {
-        var a = ease(t / ARRIVE);
-        cur.style.transform = "translate(" + (-64 + 61 * a) + "px," + (-46 + 44 * a) + "px)";
+        var a = 1 - Math.pow(1 - t / ARRIVE, 3); // easeOutCubic fly-in
+        cur.style.transform = "translate3d(" + (-72 + 69 * a).toFixed(2) + "px," +
+          (-52 + 51 * a).toFixed(2) + "px,0)";
         requestAnimationFrame(frame); return;
       }
       var p = isNaN(freeze) ? Math.min(1, (t - ARRIVE) / DRAG) : freeze;
-      var e = ease(p);
+      var e = ease(p); // easeInOutCubic, one clock for box AND cursor
+      var w = W * e, h = H * e;
       box.classList.add("on");
-      box.style.width = (W * e) + "px";
-      box.style.height = (H * e) + "px";
-      dim.textContent = Math.round(W * e) + " x " + Math.round(H * e);
-      cur.style.transform = "translate(" + (W * e - 3) + "px," + (H * e - 2) + "px)";
+      box.style.width = w.toFixed(2) + "px";
+      box.style.height = h.toFixed(2) + "px";
+      if (fill) fill.style.opacity = (e * .96).toFixed(3);
+      var label = Math.round(w) + " x " + Math.round(h);
+      if (label !== lastDim) { dim.textContent = label; lastDim = label; }
+      // arrow tip exactly on the rectangle corner, every single frame
+      el._last = [w - 3, h - 1];
+      cur.style.transform = "translate3d(" + (w - 3).toFixed(2) + "px," +
+        (h - 1).toFixed(2) + "px,0)";
       if (!isNaN(freeze)) return;
       if (p < 1) { requestAnimationFrame(frame); return; }
-      el.classList.remove("build-pending");
-      box.classList.add("done");
-      setTimeout(function () { box.remove(); }, 650);
-      var rest = { tr: [W - 12, -14], tl: [-10, -14], br: [W * .88, H - 8],
-                   top: [W * .42, -15] }[el._rest];
-      cur.style.transition = "transform .7s cubic-bezier(.16,1,.3,1)";
-      cur.style.transform = "translate(" + rest[0] + "px," + rest[1] + "px)";
-      setTimeout(function () { cur.style.transition = ""; wander(cur, 18); }, 720);
-      if (el.classList.contains("featured"))
-        place(el, "Vortex", { left: "38%", bottom: "-12px" }, 22);
+      finish(el, false);
     }
     requestAnimationFrame(frame);
   }
-
   targets.forEach(function (el, i) {
     var colour = colours[(i + 2) % colours.length];
     el.classList.add("build-target");
@@ -114,22 +151,39 @@
     cur.classList.add("builder-cursor");
     el.appendChild(cur);
     el._box = box; el._cur = cur; el._dim = box.querySelector(".bb-dim");
+    el._fill = box.querySelector(".bb-fill");
   });
 
   if (!reduced) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
-        entries.filter(function (e) { return e.isIntersecting; })
-          .sort(function (a, b) {
+        var seen = 0;
+        entries.sort(function (a, b) {
             return a.boundingClientRect.top - b.boundingClientRect.top ||
                    a.boundingClientRect.left - b.boundingClientRect.left;
-          })
-          .forEach(function (e, i) { io.unobserve(e.target); buildOne(e.target, i * 170); });
+          }).forEach(function (e) {
+            if (e.isIntersecting) {
+              io.unobserve(e.target);
+              buildOne(e.target, Math.min(seen++, 5) * 120);
+            } else if (e.boundingClientRect.bottom < 0) {
+              io.unobserve(e.target); buildOne(e.target, 0); // jumped past it
+            }
+          });
       }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
-      targets.forEach(function (el) {
-        if (el.getBoundingClientRect().bottom < 0) buildOne(el, 0);
-        else io.observe(el);
-      });
+      targets.forEach(function (el) { io.observe(el); });
+      // safety net: nothing may stay hidden above the viewport
+      var sweeping = false;
+      window.addEventListener("scroll", function () {
+        if (sweeping) return; sweeping = true;
+        requestAnimationFrame(function () {
+          sweeping = false;
+          targets.forEach(function (el) {
+            if (!el._built && el.getBoundingClientRect().bottom < 0) {
+              io.unobserve(el); buildOne(el, 0);
+            }
+          });
+        });
+      }, { passive: true });
     } else {
       targets.forEach(function (el, i) { buildOne(el, i * 80); });
     }
@@ -145,7 +199,7 @@
     var golaFreeze = parseFloat(new URLSearchParams(location.search).get("golafreeze"));
     var small = Math.min(window.innerWidth, 9999) < 760;
     var rings = small
-      ? [{ n: 14, r: .42, speed:  .028 }, { n: 10, r: .305, speed: -.040 }, { n: 6, r: .155, speed: .055 }]
+      ? [{ n: 14, r: .395, speed:  .028 }, { n: 10, r: .305, speed: -.040 }, { n: 6, r: .155, speed: .055 }]
       : [{ n: 18, r: .435, speed:  .028 }, { n: 12, r: .320, speed: -.040 }, { n: 7, r: .165, speed: .055 }];
     var labels = ["Java","React","Node","SQL","API","UI","Git","C++","Mongo","Test","Build","Dev",
                   "Web","DSA","OOP","Code","Data","Ship","Apps","Logic","UCP","Hello","Team","Work",
