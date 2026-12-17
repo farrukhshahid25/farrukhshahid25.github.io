@@ -80,14 +80,14 @@
   var reveals = document.querySelectorAll(".reveal:not(.card):not(.huge):not(.big-para):not(.pinned):not(.build-panel)");
   reveals.forEach(function (el) {
     var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains("reveal"); });
-    el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 110 + "ms";
+    el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 45 + "ms";
   });
   if (reduced || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) { el.classList.add("in"); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 25% 0px" });
     reveals.forEach(function (el) { io.observe(el); });
   }
 

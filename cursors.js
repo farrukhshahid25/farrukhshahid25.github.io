@@ -60,10 +60,28 @@
   var restCorners = ["tr", "tl", "br", "top"];
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
+  /* How fast is he scrolling? Slow scroll gets the full arrow-drawing
+     show. Fast scroll must never wait on it: boxes far ahead trigger
+     early and simply appear, so no section is ever blank. */
+  /* Measured over a 300ms window, not frame to frame: one mouse
+     wheel notch is 100px in a single frame, which would look like a
+     huge flick if measured instantly. Slow wheel scrolling must
+     still get the full drawing show. */
+  var trail = [[performance.now(), window.scrollY]], velocity = 0, velT = 0;
+  window.addEventListener("scroll", function () {
+    var now = performance.now();
+    trail.push([now, window.scrollY]);
+    while (trail.length > 2 && now - trail[0][0] > 300) trail.shift();
+    var dt = now - trail[0][0];
+    if (dt > 70) { velocity = Math.abs(window.scrollY - trail[0][1]) / dt * 1000; velT = now; }
+  }, { passive: true });
+  function scrollSpeed() { return performance.now() - velT > 260 ? 0 : velocity; }
+
   function finish(el, instant) {
     el._finished = true; el._built = true;
     var box = el._box, cur = el._cur;
     var W = el.offsetWidth, H = el.offsetHeight;
+    if (instant) el.classList.add("build-quick"); // short fade, no delays
     el.classList.add("build-done");
     el.classList.remove("build-pending", "building");
     if (box) {
@@ -103,18 +121,29 @@
     var box = el._box, cur = el._cur, dim = el._dim;
     if (!box || el._built) return;
     el._built = true;
-    // already scrolled past (fast scroll, anchor jump): never leave it hidden
-    if (isNaN(freeze) && el.getBoundingClientRect().bottom < 0) { finish(el, true); return; }
+    var rect = el.getBoundingClientRect(), vh = window.innerHeight, speed = scrollSpeed();
+    // already past, already well into the screen, or he is flicking
+    // down fast: do not make him watch a box being drawn, show it now
+    if (isNaN(freeze) && (rect.bottom < 0 || rect.top < vh * .58 || speed > 1500)) {
+      finish(el, true); return;
+    }
     el.classList.add("building");
     var W = el.offsetWidth, H = el.offsetHeight, fill = el._fill;
-    var ARRIVE = 300, DRAG = 950, start = null, lastDim = "";
+    // normal slow scroll: 160ms fly-in + 620ms drag (was 300 + 950).
+    // Brisk scroll gets a shorter version of the same show.
+    var ARRIVE = speed > 750 ? 70 : 160, DRAG = speed > 750 ? 360 : 620;
+    var start = null, lastDim = "";
+    if (speed > 750) delay = 0;
     function frame(now) {
       if (el._finished) return;
       if (start === null) start = now + (delay || 0);
       var t = now - start;
       if (t < 0) { requestAnimationFrame(frame); return; }
-      // user raced past it mid-build: complete cleanly, no half box left behind
-      if (isNaN(freeze) && el.getBoundingClientRect().bottom < -80) { finish(el, true); return; }
+      // user raced past it, or sped up mid-build: complete cleanly
+      // right away, no half box and no waiting for the arrow
+      if (isNaN(freeze) && (el.getBoundingClientRect().bottom < -80 || scrollSpeed() > 1700)) {
+        finish(el, true); return;
+      }
       cur.classList.add("on");
       if (t < ARRIVE && isNaN(freeze)) {
         var a = 1 - Math.pow(1 - t / ARRIVE, 3); // easeOutCubic fly-in
@@ -187,26 +216,35 @@
           }).forEach(function (e) {
             if (e.isIntersecting) {
               io.unobserve(e.target);
-              buildOne(e.target, Math.min(seen++, 5) * 120);
+              buildOne(e.target, Math.min(seen++, 4) * 55);
             } else if (e.boundingClientRect.bottom < 0) {
               io.unobserve(e.target); buildOne(e.target, 0); // jumped past it
             }
           });
-      }, { threshold: 0.01, rootMargin: "0px 0px 8% 0px" });
+      }, { threshold: 0.01, rootMargin: "0px 0px 22% 0px" });
       targets.forEach(function (el) { io.observe(el); });
-      // safety net: nothing in or above the viewport may stay hidden
+      /* Safety net, and the fast-scroll fix: look further ahead the
+         faster he scrolls. Slow = a little below the screen, so the
+         arrow is already drawing as the box arrives. A hard flick =
+         up to a screen and a half ahead, shown at once, so whatever
+         he lands on is already there. */
       var sweeping = false;
+      function sweep() {
+        var vh = window.innerHeight, speed = scrollSpeed();
+        var ahead = Math.min(vh * 1.5, vh * .22 + speed * .45);
+        var seen = 0;
+        targets.forEach(function (el) {
+          if (el._built) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < vh + ahead) {
+            io.unobserve(el);
+            buildOne(el, speed > 750 ? 0 : Math.min(seen++, 4) * 55);
+          }
+        });
+      }
       window.addEventListener("scroll", function () {
         if (sweeping) return; sweeping = true;
-        requestAnimationFrame(function () {
-          sweeping = false;
-          targets.forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (!el._built && r.top < window.innerHeight) {
-              io.unobserve(el); buildOne(el, 0);
-            }
-          });
-        });
+        requestAnimationFrame(function () { sweeping = false; sweep(); });
       }, { passive: true });
     } else {
       targets.forEach(function (el, i) { buildOne(el, i * 80); });
