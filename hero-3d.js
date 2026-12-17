@@ -1,5 +1,6 @@
-// Hero 3D scene with Three.js: a red wireframe torus knot turning behind
-// the photo, two orbiting rings, small floating shapes and particles.
+// Hero 3D scene with Three.js, kept clean like the reference video:
+// one faint wireframe shape and two thin rings turning quietly behind
+// the photo, plus sparse particles. The photo stays the focus.
 // If the CDN ever fails, a plain canvas version of the rings is drawn instead.
 (function () {
   var canvas = document.getElementById("hero3d");
@@ -39,32 +40,32 @@
   var group = new THREE.Group();
   scene.add(group);
 
-  var red = new THREE.MeshBasicMaterial({ color: 0xff2413, wireframe: true, transparent: true, opacity: 0.52 });
-  var soft = new THREE.MeshBasicMaterial({ color: 0xff5a3c, wireframe: true, transparent: true, opacity: 0.34 });
-  var pale = new THREE.MeshBasicMaterial({ color: 0xffb199, wireframe: true, transparent: true, opacity: 0.5 });
+  var red = new THREE.MeshBasicMaterial({ color: 0xff2413, wireframe: true, transparent: true, opacity: 0.17 });
+  var soft = new THREE.MeshBasicMaterial({ color: 0xff5a3c, wireframe: true, transparent: true, opacity: 0.12 });
+  var pale = new THREE.MeshBasicMaterial({ color: 0xffb199, wireframe: true, transparent: true, opacity: 0.28 });
 
   // The main shape, turning right behind the photo
-  var knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.8, 0.5, 110, 15), red);
-  knot.position.y = -0.35;
+  var knot = new THREE.Mesh(new THREE.IcosahedronGeometry(1.62, 1), red);
+  knot.position.y = -0.55;
   group.add(knot);
-  var core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 1), soft);
-  core.position.y = -0.35;
+  var core = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 0), soft);
+  core.position.y = -0.55;
   group.add(core);
 
   // Two big rings orbiting him at different angles
-  var ringA = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.022, 8, 140),
-    new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: 0.9 }));
-  ringA.position.y = -0.35; ringA.rotation.x = 1.15;
+  var ringA = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.012, 8, 160),
+    new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: 0.55 }));
+  ringA.position.y = -0.55; ringA.rotation.x = 1.15;
   group.add(ringA);
-  var ringB = new THREE.Mesh(new THREE.TorusGeometry(3.55, 0.016, 8, 140),
-    new THREE.MeshBasicMaterial({ color: 0xff8a6a, transparent: true, opacity: 0.65 }));
-  ringB.position.y = -0.35; ringB.rotation.x = 1.85; ringB.rotation.y = 0.5;
+  var ringB = new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.008, 8, 160),
+    new THREE.MeshBasicMaterial({ color: 0xff8a6a, transparent: true, opacity: 0.32 }));
+  ringB.position.y = -0.55; ringB.rotation.x = 1.85; ringB.rotation.y = 0.5;
   group.add(ringB);
 
   // Small floating shapes out at the edges
   var small = [];
-  [[-4.4, 1.7, -1, 0.55], [4.5, 2.0, -1.4, 0.42], [-4.8, -2.0, -2, 0.38],
-   [4.8, -1.7, -1, 0.6], [-3.4, 2.9, -2.5, 0.3], [3.6, -3.0, -2.2, 0.34]
+  [[-4.6, 1.9, -1.5, 0.34], [4.7, 2.2, -1.8, 0.28],
+   [-4.9, -2.2, -2, 0.26], [4.9, -1.9, -1.5, 0.36]
   ].forEach(function (s, i) {
     var geo = i % 2 ? new THREE.OctahedronGeometry(s[3], 0) : new THREE.IcosahedronGeometry(s[3], 0);
     var m = new THREE.Mesh(geo, i % 2 ? pale : soft);
@@ -87,8 +88,8 @@
       color: color, size: size, transparent: true, opacity: opacity, sizeAttenuation: true }));
   }
   var phone = window.innerWidth < 760;
-  var dust = particles(phone ? 260 : 620, 0xff4a30, 0.045, 0.85);
-  var stars = particles(phone ? 120 : 300, 0xffffff, 0.03, 0.7);
+  var dust = particles(phone ? 130 : 300, 0xff4a30, 0.04, 0.5);
+  var stars = particles(phone ? 70 : 160, 0xffffff, 0.028, 0.45);
   group.add(dust); group.add(stars);
 
   function resize() {

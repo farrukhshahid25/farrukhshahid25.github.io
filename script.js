@@ -16,7 +16,7 @@
 
   var loader = document.getElementById("loader");
   function hideLoader() { if (loader) loader.classList.add("done"); }
-  if (reduced) hideLoader(); else setTimeout(hideLoader, 550);
+  if (reduced) hideLoader(); else setTimeout(hideLoader, 300);
   window.addEventListener("load", function () { setTimeout(hideLoader, 650); });
 
   // Gentle parallax as the hero scrolls away (desktop only)
@@ -33,21 +33,7 @@
     }, { passive: true });
   }
 
-  // Reveal sections as they arrive
-  var items = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    items.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e, i) {
-        if (e.isIntersecting) {
-          e.target.style.transitionDelay = (i % 4) * 70 + "ms";
-          e.target.classList.add("in"); io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  }
+  // Section reveals live in boxes.js: wireframe boxes first, then content.
 
   // Phone menu
   var btn = document.getElementById("menuBtn"), links = document.getElementById("navLinks");
