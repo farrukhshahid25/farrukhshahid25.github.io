@@ -10,21 +10,24 @@ Live site: https://farrukhshahid25.github.io
 
 - About me and my education
 - Experience, including my Backend AI Engineer internship at FlyRank AI
-- Projects: Dost Bill Splitter, Library Book Issue System and
-  Hospital Management System
+- Projects: Vortex Electronic Store (built with Muhammad Affan Ul Abidin),
+  Dost Bill Splitter, Library Book Issue System and Hospital Management System
 - Skills and contact links
 
 ## Built with
 
-Plain HTML, CSS and JavaScript. No framework, just hand written code
-with a few small effects: a typing line in the hero, scroll reveal
-animations and a skills marquee. Hosted free on GitHub Pages.
+Plain HTML, CSS and JavaScript, hosted free on GitHub Pages. The hero has
+a small Three.js 3D scene behind the text, the photo and project cards tilt
+in 3D with the mouse, and sections reveal as you scroll. If the 3D library
+does not load, the site still works normally.
 
 ## Files
 
 - `index.html` for the page structure
-- `style.css` for all the styling
-- `script.js` for the small interactive effects
+- `style.css` for the layout and colours
+- `animations.css` for the moving parts
+- `hero-3d.js` for the Three.js hero background
+- `script.js` for typing, tilt cards and scroll effects
 - `profile.jpg` and `og-image.png` for the photos
 
 ## Contact
