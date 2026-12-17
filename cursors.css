@@ -592,3 +592,10 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
   .vortex-phone span{width:36px;height:11px;top:11px}
   .browser-bar span{font-size:.66rem;padding:3px 10px}
 }
+
+/* ---------- v17: Vortex, only the four products ---------- */
+.featured-visual{padding:26px;margin-bottom:30px}
+.featured-visual .browser{width:100%;box-shadow:0 28px 70px rgba(0,0,0,.58)}
+.featured-visual .vortex-products{width:100%;height:auto;display:block;border:none;border-radius:0}
+@media (max-width:900px){.featured-visual{padding:18px}.featured-visual .browser{width:100%}}
+@media (max-width:560px){.featured-visual{padding:12px;border-radius:16px}}
