@@ -33,7 +33,20 @@
     }, { passive: true });
   }
 
-  // Section reveals live in boxes.js: wireframe boxes first, then content.
+  // Sections rise in from below, cards staggered across each row
+  var reveals = document.querySelectorAll(".reveal");
+  reveals.forEach(function (el) {
+    var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains("reveal"); });
+    el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 110 + "ms";
+  });
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
 
   // Phone menu
   var btn = document.getElementById("menuBtn"), links = document.getElementById("navLinks");

@@ -35,7 +35,7 @@
         if (r.bottom < 0 || r.top > window.innerHeight) return;
         var d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - mid) / window.innerHeight));
         c.style.transitionDelay = "0ms";
-        c.style.transform = "perspective(950px) rotateX(" + (d * 9) + "deg)";
+        c.style.transform = "perspective(950px) rotateX(" + (d * 4) + "deg)";
       });
     }
     window.addEventListener("scroll", function () {
