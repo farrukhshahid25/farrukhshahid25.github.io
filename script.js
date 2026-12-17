@@ -28,7 +28,7 @@
       requestAnimationFrame(function () {
         ticking = false;
         var y = Math.min(window.scrollY, 700);
-        photo.style.translate = "0 " + (y * 0.12) + "px";
+        document.querySelector(".hero").style.setProperty("--sy", (y * 0.12) + "px");
       });
     }, { passive: true });
   }

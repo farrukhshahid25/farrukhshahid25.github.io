@@ -11,14 +11,21 @@
     var t = i * 2.399963; // golden angle, even spread
     points.push([Math.cos(t) * r, y, Math.sin(t) * r]);
   }
-  var angle = 0.6, running = false;
+  var angle = 0.6, running = false, speed = 0.0045, wantSpeed = 0.0045, tilt = 0.42, wantTilt = 0.42;
+  // The sphere follows the mouse: faster and leaning towards the pointer
+  canvas.parentElement.addEventListener("pointermove", function (e) {
+    var r = canvas.getBoundingClientRect();
+    wantSpeed = 0.0045 + ((e.clientX - r.left) / r.width - 0.5) * 0.05;
+    wantTilt = 0.42 + ((e.clientY - r.top) / r.height - 0.5) * 1.1;
+  });
+  canvas.parentElement.addEventListener("pointerleave", function () { wantSpeed = 0.0045; wantTilt = 0.42; });
   function draw() {
     var w = canvas.width, h = canvas.height, R = w * 0.38;
     ctx.clearRect(0, 0, w, h);
     var glow = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, R * 1.35);
     glow.addColorStop(0, "rgba(241,22,7,.28)"); glow.addColorStop(1, "rgba(241,22,7,0)");
     ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
-    var ca = Math.cos(angle), sa = Math.sin(angle), tilt = 0.42;
+    var ca = Math.cos(angle), sa = Math.sin(angle);
     var ct = Math.cos(tilt), st = Math.sin(tilt);
     points.map(function (p) {
       var x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, y = p[1];
@@ -32,7 +39,7 @@
       ctx.fill();
     });
   }
-  function loop() { if (!running) return; angle += 0.0045; draw(); requestAnimationFrame(loop); }
+  function loop() { if (!running) return; speed += (wantSpeed - speed) * 0.05; tilt += (wantTilt - tilt) * 0.06; angle += speed; draw(); requestAnimationFrame(loop); }
   draw();
   if (!reduced && "IntersectionObserver" in window) {
     new IntersectionObserver(function (e) {
