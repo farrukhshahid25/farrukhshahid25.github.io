@@ -1,0 +1,80 @@
+/* Extra sections: bento facts, case study, process,
+   grouped stack and the contact form */
+
+/* Soft light that follows the mouse, desktop only (see interactions.js) */
+#spotlight{position:fixed;width:520px;height:520px;border-radius:50%;
+  pointer-events:none;z-index:1;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(circle,rgba(79,124,255,.13),transparent 65%);
+  transform:translate(-50%,-50%)}
+main,footer{position:relative;z-index:2}
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{content:"";display:block;height:2px;margin-top:3px;
+  border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+
+/* Bento grid under About */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}
+.bento-wide{grid-column:span 2}
+.bento-code{grid-column:span 3;background:#0a1020}
+.stat{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.stat strong{font-family:Sora,sans-serif;font-size:2.6rem;line-height:1;
+  background:linear-gradient(92deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat>span{color:var(--muted);font-size:.92rem}
+.code-line{margin:0;font-size:.88rem;color:#c9d6ff;line-height:1.9;overflow-wrap:anywhere}
+.code-line.indent{padding-left:22px}
+.c-key{color:#c4b5fd}.c-str{color:#6ee7b7}
+
+/* Vortex case study inside the featured card */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin:10px 0 14px}
+.case-grid h4{margin:14px 0 5px}
+.case-grid p{font-size:.95rem;margin-bottom:6px}
+.featured{align-items:start}
+.featured-visual{position:sticky;top:110px}
+
+/* Process cards */
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step-no{color:var(--cyan);font-size:1.6rem;font-weight:700;margin-bottom:14px}
+.process-card{transition:transform .25s ease,border-color .25s ease}
+.process-card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.5)}
+
+/* Grouped tech stack */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:22px}
+.stack-card .chips{margin-bottom:0}
+.stack-card{transition:transform .25s ease,border-color .25s ease}
+.stack-card:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.55)}
+
+/* Contact form. It prepares an email, there is no server */
+.contact-form{margin-top:30px;display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form label{display:grid;gap:7px;font-size:.9rem;font-weight:600;color:#c9d6ff}
+.contact-form input,.contact-form textarea{font:inherit;color:var(--ink);
+  background:rgba(7,11,22,.6);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;width:100%;resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid rgba(34,211,238,.6);
+  outline-offset:1px;border-color:transparent}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.form-actions .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.form-actions .btn-ghost{border:1px solid var(--line)}
+.form-note{font-size:.86rem}
+
+/* Floating back to top, appears after scrolling */
+.to-top{position:fixed;right:20px;bottom:20px;z-index:55;text-decoration:none;
+  color:#fff;font-weight:600;font-size:.85rem;padding:11px 17px;border-radius:999px;
+  background:linear-gradient(92deg,var(--blue),var(--violet));
+  box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+  transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+
+@media (max-width:900px){
+  .bento{grid-template-columns:1fr 1fr}
+  .bento-wide,.bento-code{grid-column:span 2}
+  .stack-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr}
+  .featured-visual{position:static}
+}
+@media (max-width:640px){
+  .bento{grid-template-columns:1fr}
+  .bento-wide,.bento-code{grid-column:auto}
+  .case-grid,.stack-grid,.form-row{grid-template-columns:1fr}
+  #spotlight{display:none}
+}
