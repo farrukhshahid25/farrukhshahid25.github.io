@@ -1,0 +1,102 @@
+html,body{overflow-x:clip}
+/* Video match: huge photo swallowing PORTFOLIO, colourful Figma-style
+   multiplayer cursor arrows sitting on the cards, dark flat panels. */
+
+/* ---------- hero: the man is bigger than the word ---------- */
+.hero{height:max(100svh,780px);min-height:780px;padding:0}
+.hero-inner{position:static}
+.hero-word{position:absolute;z-index:2;top:15vh;left:50%;transform:translateX(-50%);
+  font-size:24vw;line-height:.92;letter-spacing:.002em}
+.hero-photo{z-index:3;left:50%;bottom:-7vh;height:97vh;width:auto;
+  transform:translateX(-52%);
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.65)) drop-shadow(-6px 0 18px rgba(241,22,7,.25));
+  -webkit-mask-image:linear-gradient(to bottom,#000 74%,rgba(0,0,0,.55) 88%,transparent 99%);
+  mask-image:linear-gradient(to bottom,#000 74%,rgba(0,0,0,.55) 88%,transparent 99%)}
+.js .hero-photo{animation:photoInBig 1.1s cubic-bezier(.16,1,.3,1) .4s backwards}
+@keyframes photoInBig{from{opacity:0;transform:translateX(-52%) translateY(40px) scale(.98)}
+  to{opacity:1;transform:translateX(-52%)}}
+.hero-grid{display:block;margin:0;position:static}
+.hero-copy{position:absolute;z-index:5;left:3.6vw;top:38vh;width:min(340px,30vw)}
+.hero-copy h1{font-size:clamp(42px,4.4vw,64px);text-shadow:0 4px 24px rgba(0,0,0,.8)}
+.hero-card{position:absolute;z-index:5;right:3.6vw;top:42vh;width:min(312px,28vw);
+  background:linear-gradient(160deg,rgba(26,20,18,.88),rgba(14,12,12,.86));
+  border:1px solid rgba(255,255,255,.22);border-radius:16px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.hero-space{display:none}
+.hero .chip{display:none}
+.hero-stats div:nth-child(1) strong{color:#ff2a1a}
+.hero-stats div:nth-child(2) strong{color:#ffb800}
+.hero-stats div:nth-child(3) strong{color:#0acf83}
+.grid-floor{height:42%;bottom:-4%}
+
+/* ---------- fake multiplayer cursors ---------- */
+.fcursor{position:absolute;z-index:30;pointer-events:none;line-height:1;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
+.fc-in{display:flex;align-items:flex-start;will-change:transform}
+.fcursor svg{width:19px;height:19px;flex:none;overflow:visible}
+.fcursor .fc-pill{color:#fff;text-shadow:none;margin:11px 0 0 -3px;padding:3.5px 9px 4px;border-radius:999px;color:#fff;
+  font:700 11.5px/1.15 Inter,system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap}
+.card{overflow:visible}
+h2.huge{position:relative}
+.swarm-cursor{opacity:0;transition:opacity .5s ease}
+.contact.swarm-in .swarm-cursor{opacity:1}
+
+/* ---------- flat dark panels, colour comes from the cursors ---------- */
+.card{position:relative;background:linear-gradient(165deg,#191312,#100d0d 60%,#0d0c0c);
+  border:1px solid rgba(255,255,255,.18);border-radius:16px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);transform-style:preserve-3d}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity .25s ease;
+  background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(255,90,60,.16),rgba(255,255,255,.06) 38%,transparent 65%)}
+.card.tilting{border-color:rgba(255,120,90,.55);box-shadow:0 34px 70px rgba(0,0,0,.6)}
+.card.tilting::after{opacity:1}
+.featured{background:radial-gradient(70% 90% at 0% 0%,rgba(241,22,7,.15),transparent 60%),linear-gradient(165deg,#1a1211,#0e0c0c)}
+.featured-visual{overflow:hidden;border-radius:14px}
+.featured-visual img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.featured:hover .featured-visual img{transform:scale(1.045)}
+.project{transition:border-color .25s ease}
+.project:hover{border-color:rgba(255,140,100,.6)}
+.statement{background:linear-gradient(150deg,#ff3a17,#c40e02);border:none}
+.about-grid,.project-grid,.stack-grid,.timeline{perspective:1100px}
+.section{overflow:visible}
+.marquee-track span:nth-of-type(3n){color:#ffb800}
+.marquee-track span:nth-of-type(4n){color:#0acf83}
+.marquee-track span:nth-of-type(5n){color:#4db2ff}
+
+/* scroll reveal: up from below with a slight 3D lean, staggered in JS */
+.js .reveal{opacity:0;transform:perspective(950px) rotateX(10deg) translateY(46px);
+  transition:opacity .75s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .huge.reveal{transform:perspective(950px) rotateX(34deg) translateY(56px);transform-origin:50% 100%}
+.js .huge.reveal.in{transform:none}
+.pinned strong{transform:perspective(800px) rotateY(var(--lean,0deg));transform-origin:20% 50%}
+
+@media (max-width:1020px){
+  .hero{height:auto;min-height:0;padding:80px 0 44px;display:flex;flex-direction:column}
+  .hero-inner{display:contents}
+  .hero-word{position:absolute;top:128px;z-index:2}
+  .hero-photo{position:relative;left:50%;top:auto;bottom:auto;height:680px;width:auto;
+    align-self:flex-start;transform:translateX(-52%);z-index:3;order:2}
+  .hero-grid{order:3;width:92vw;margin:-70px auto 0;position:relative;z-index:5;
+    display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .hero-copy{position:static;width:auto}
+  .hero-card{position:static;width:100%}
+  .grid-floor{height:360px;top:380px;bottom:auto}
+}
+@media (max-width:760px){
+  .hero{height:auto;min-height:0;padding:76px 0 40px;display:flex;flex-direction:column}
+  .hero-word{position:absolute;top:118px;font-size:23vw;z-index:2}
+  .hero-photo{position:relative;left:50%;top:auto;bottom:auto;height:600px;
+    margin:2px 0 0;width:auto;align-self:flex-start;transform:translateX(-52%);z-index:3;order:2}
+  .js .hero-photo{animation:photoInBig 1s cubic-bezier(.16,1,.3,1) .4s backwards}
+  .hero-grid{order:3;width:92vw;margin:-64px auto 0;position:relative;z-index:5;display:block}
+  .hero-copy{position:static;width:auto}
+  .hero-card{position:static;width:100%;margin-top:22px}
+  .grid-floor{height:340px;top:330px;bottom:auto}
+  .fcursor .fc-pill{color:#fff;text-shadow:none;font-size:10.5px;padding:3px 8px}
+  .fcursor svg{width:16px;height:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .huge.reveal{opacity:1;transform:none}
+  .swarm-cursor{opacity:1}
+}
