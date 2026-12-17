@@ -75,9 +75,9 @@
   // Back to top button after some scrolling
   var toTop = document.getElementById("toTop");
   if (toTop) {
-    window.addEventListener("scroll", function () {
-      toTop.classList.toggle("show", window.scrollY > 700);
-    }, { passive: true });
+    function toggleTop() { toTop.classList.toggle("show", window.scrollY > 700); }
+    window.addEventListener("scroll", toggleTop, { passive: true });
+    toggleTop(); // correct state when the page reloads half way down
   }
 
   // Copy email button
@@ -89,6 +89,8 @@
       if (navigator.clipboard) {
         navigator.clipboard.writeText(email).then(function () {
           if (note) note.textContent = "Email copied: " + email;
+        }).catch(function () {
+          if (note) note.textContent = email;
         });
       } else if (note) {
         note.textContent = email;

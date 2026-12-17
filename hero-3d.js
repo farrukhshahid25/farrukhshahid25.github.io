@@ -74,8 +74,10 @@
     inner.scale.setScalar(scale);
     ring.scale.setScalar(scale);
   }
+  var baseY = shape.position.y;
   resize();
-  window.addEventListener("resize", resize);
+  baseY = shape.position.y;
+  window.addEventListener("resize", function () { resize(); baseY = shape.position.y; });
 
   // Mouse parallax, eased so it never feels jumpy
   var targetX = 0, targetY = 0;
@@ -101,7 +103,7 @@
     inner.rotation.y = -t * 0.22;
     inner.rotation.z = t * 0.1;
     ring.rotation.z = t * 0.12;
-    shape.position.y += Math.sin(t * 0.8) * 0.0016;
+    shape.position.y = baseY + Math.sin(t * 0.8) * 0.16;
     inner.position.y = shape.position.y;
     ring.position.y = shape.position.y;
     points.rotation.y = t * 0.018;

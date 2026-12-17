@@ -38,10 +38,12 @@
         if (entry.isIntersecting) {
           entry.target.style.transitionDelay = (i % 3) * 80 + "ms";
           entry.target.classList.add("in");
+          // clear the stagger delay after the reveal, or tilt feels laggy
+          setTimeout(function () { entry.target.style.transitionDelay = ""; }, 900);
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
     revealItems.forEach(function (el) { io.observe(el); });
   } else {
     revealItems.forEach(function (el) { el.classList.add("in"); });
@@ -84,9 +86,16 @@
       var open = links.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    links.addEventListener("click", function () {
+    function closeMenu() {
       links.classList.remove("open");
       btn.setAttribute("aria-expanded", "false");
+    }
+    links.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 640) closeMenu();
     });
   }
 })();

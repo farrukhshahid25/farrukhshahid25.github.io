@@ -50,3 +50,20 @@ footer{background:rgba(16,8,17,.72);backdrop-filter:blur(12px)}
   #portraitLayer{display:none}
   .hero{padding-bottom:64px}
 }
+
+/* Small fixes: keyboard focus you can actually see, no jump in the
+   marquee loop, no shift when a nav link becomes active */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(255,122,26,.85);color:#1c0d00}
+.marquee-track{gap:0}
+.marquee-track span{padding-right:44px}
+.nav-links a{position:relative}
+.nav-links a.active::after{position:absolute;left:0;right:0;bottom:-7px;margin:0}
+.nav-links .nav-cta.active::after{display:none}
+@media (min-width:641px) and (max-width:900px){
+  /* Tablet: text first, I stand in the space under it instead of
+     behind the words */
+  .hero{padding-bottom:52vh}
+  .hero-copy{max-width:36rem}
+}

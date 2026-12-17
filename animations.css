@@ -12,7 +12,7 @@
 @keyframes blink{50%{opacity:0}}
 
 .status .dot{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(52,211,153,.14)}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,122,26,.22)}}
 
 .float-chip{animation:floaty 5.5s ease-in-out infinite}
 .chip-b{animation-delay:-1.8s}
