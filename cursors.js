@@ -56,7 +56,7 @@
 
   /* ---------------- the arrows make the boxes ---------------- */
   var targets = Array.prototype.slice.call(document.querySelectorAll(
-    ".section .huge, .section .big-para, .section .card, .section .pinned, .build-panel"));
+    ".section .huge, .section .big-para, .section .card, .section .pinned, .mindset-band, .build-panel"));
   var restCorners = ["tr", "tl", "br", "top"];
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
@@ -73,6 +73,8 @@
     el._box = null;
     var rest = { tr: [W - 12, -14], tl: [-10, -14], br: [W * .88, H - 8],
                  top: [W * .42, -15] }[el._rest];
+    // the mindset band clips its ghost word, so its arrow rests inside it
+    if (el.classList.contains("mindset-band")) rest = [W - 132, H - 42];
     cur.classList.add("on");
     if (instant) {
       cur.style.transform = "translate3d(" + rest[0] + "px," + rest[1] + "px,0)";
@@ -158,6 +160,13 @@
     el._box = box; el._cur = cur; el._dim = box.querySelector(".bb-dim");
     el._fill = box.querySelector(".bb-fill");
   });
+
+  // the mindset band gets company: same registered arrows, so these
+  // also fly to the gola at the end and come back here afterwards
+  var mindset = document.querySelector(".mindset-band");
+  place(mindset, "Learn", { right: "8%", top: "72px" }, 18);
+  place(mindset, "Grow", { right: "3.5%", top: "46%" }, 16);
+  place(mindset, "Ship", { left: "47%", top: "62px" }, 18);
 
   if (!reduced) {
     if ("IntersectionObserver" in window) {
