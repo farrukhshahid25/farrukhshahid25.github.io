@@ -643,3 +643,85 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
 .project-grid .chips li{padding:4px 11px;font-size:.8rem}
 .project-grid .code-link{padding-top:13px}
 @media (max-width:760px){.project-grid .app-shot img{height:205px}}
+
+/* ---------- v20: one normal box system everywhere ----------
+   Headings stay big, boxes do not. Small cards (principles, toolkit)
+   are the same width, padding, title size and height. Experience is
+   2 by 2 like the projects, the glance and education cards are
+   normal sized, nothing giant, nothing tiny, nothing cramped. */
+.card{border-radius:18px}
+.card h3{font-size:1.12rem;line-height:1.3;margin:0 0 8px}
+.card .muted{font-size:.95rem;line-height:1.55}
+.card .chips li{padding:4px 12px;font-size:.82rem}
+
+/* About intro: normal paragraph, normal glance card */
+.about-intro{gap:36px;margin:0 0 20px;align-items:center}
+.big-para{font-size:clamp(1.08rem,1.7vw,1.32rem);line-height:1.6;font-weight:600}
+.at-a-glance{padding:22px 24px 18px}
+.glance-head{margin-bottom:14px}
+.glance-stats{grid-template-columns:repeat(4,1fr)}
+.glance-stats>div{padding:14px 10px 12px 0}
+.glance-stats>div:nth-child(even){padding-left:0;border-left:0}
+.glance-stats>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.glance-stats strong{font-size:36px}
+.glance-stats span{margin-top:5px;font-size:.76rem;line-height:1.35}
+.glance-rows{margin-top:2px}
+.glance-rows li{padding:8px 0;grid-template-columns:82px 1fr}
+.glance-rows b{font-size:.92rem;line-height:1.4}
+
+/* Education: same padding and title as every other box */
+.about-grid{gap:16px}
+.education{padding:22px 24px 20px;gap:14px 44px}
+.education h3{font-size:1.12rem}
+.edu-acts{margin:10px 0 0}
+.edu-courses .chips{margin:10px 0 0;gap:7px}
+.edu-courses .chips li{padding:4px 12px}
+
+/* Small boxes: principles and toolkit, identical size */
+.principle,.stack-grid .card{padding:22px 24px 20px;min-height:229px}
+.principle .step{font-size:1.05rem;margin:0 0 8px}
+.principle .muted{padding-bottom:14px}
+.card-foot{padding-top:13px}
+.tool-line{font-size:.95rem;line-height:1.55}
+.stack-grid{gap:16px;grid-template-columns:repeat(6,1fr)}
+.stack-grid .card{grid-column:span 2}
+.stack-grid .card:nth-child(4){grid-column:2/span 2}
+.stack-grid .card:nth-child(5){grid-column:4/span 2}
+.stack-grid .chips{margin:14px 0 0;gap:7px}
+
+/* Experience: 2 by 2, the 4 card and the three jobs the same box */
+#experience .exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#experience .timeline{display:contents}
+#experience .pinned,#experience .pinned.build-target{position:relative;top:auto;
+  padding:22px 24px 18px;border-radius:18px;display:grid;
+  grid-template-columns:auto 1fr;column-gap:22px;align-items:center}
+#experience .pinned strong{font-size:104px;line-height:.9;margin:0}
+#experience .pinned>p{margin:0;max-width:24ch;font-size:1rem;line-height:1.5}
+#experience .exp-glance{grid-column:1/-1;margin-top:16px}
+.exp-glance li{padding:8px 0}
+.exp-glance b{font-size:.92rem}
+#experience .timeline .card{padding:22px 24px 20px;display:flex;flex-direction:column;height:100%}
+#experience .timeline .chips{margin:auto 0 0;padding-top:14px;gap:7px}
+.when{margin:0 0 7px;font-size:.74rem}
+.where{font-size:.95rem;margin:0 0 6px}
+
+@media (max-width:1020px){
+  .principle,.stack-grid .card{min-height:0}
+  .stack-grid{grid-template-columns:1fr 1fr}
+  .stack-grid .card,.stack-grid .card:nth-child(4){grid-column:auto}
+  .stack-grid .card:nth-child(5){grid-column:1/-1}
+  .about-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:820px){
+  .about-grid{grid-template-columns:1fr}
+  #experience .exp-grid{grid-template-columns:1fr}
+  .stack-grid{grid-template-columns:1fr}
+  .stack-grid .card:nth-child(5){grid-column:auto}
+  .glance-stats{grid-template-columns:1fr 1fr}
+  .glance-stats>div+div{border-left:0;padding-left:0}
+  .glance-stats>div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .education{grid-template-columns:1fr;gap:16px;padding:22px 22px 20px}
+  .card,.principle,.stack-grid .card,#experience .timeline .card,#experience .pinned{padding:20px 22px 18px}
+  #experience .pinned strong{font-size:88px}
+  .big-para{font-size:1.08rem}
+}
