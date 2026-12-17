@@ -34,7 +34,8 @@
   }
 
   // Sections rise in from below, cards staggered across each row
-  var reveals = document.querySelectorAll(".reveal");
+  // Cards and headings are built by the cursor arrows (cursors.js), not revealed here
+  var reveals = document.querySelectorAll(".reveal:not(.card):not(.huge):not(.big-para):not(.pinned):not(.build-panel)");
   reveals.forEach(function (el) {
     var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains("reveal"); });
     el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 110 + "ms";
