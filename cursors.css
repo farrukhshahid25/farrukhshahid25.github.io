@@ -839,3 +839,19 @@ h1,h2,h3,h4,.huge,.hero-word,.project-title,.statement h3,.pinned strong,.waterm
    need a full section gap above it either */
 #contact{padding-top:46px}
 @media (max-width:760px){#contact{padding-top:38px}}
+
+/* ---------- v25: project photos normal size, not huge ----------
+   The 2 by 2 grid ran the full wrap width, so each photo was about
+   580 by 330 and dwarfed the normal boxes in About and Toolkit.
+   The grid is now a centered narrower column: same 2 by 2, same
+   edge to edge 7 by 4 photos with no side gap and nothing cut,
+   just at a normal size. Text stays readable, not cramped. */
+.project-grid{max-width:940px;margin-inline:auto;gap:16px}
+.project-grid .project{padding:20px 22px 18px}
+.project-grid .app-shot{margin:-20px -22px 14px}
+.project-grid .project h3{font-size:1.12rem}
+.project-grid .project .muted{font-size:.92rem}
+@media (max-width:760px){
+  .project-grid{max-width:none}
+  .project-grid .app-shot{margin:-20px -22px 14px}
+}
